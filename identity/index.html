@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identity | Elligator</title><link rel="icon" href="/art/mark.svg"><link rel="stylesheet" href="/site.css"></head>
+<body class="reference-page"><header><a class="brand" href="/"><img src="/art/mark.svg" width="36" height="36" alt="">Elligator</a><a href="/security/">Security</a></header><main><article class="reference"><div class="ref">Elligator &nbsp; / &nbsp; Reference</div><h1>Identity</h1><p class="lead">Elligator publishes payment verification tools under the name 0xelligator.</p>
+<h2>Official channels</h2>
+<p><a href="https://github.com/0xelligator">github.com/0xelligator</a> is the project account. The public repositories are <a href="https://github.com/0xelligator/witness">WITNESS</a> and <a href="https://github.com/0xelligator/once">ONCE</a>.</p>
+<p>Contact <a href="mailto:mr.elligator@proton.me">mr.elligator@proton.me</a> for written audits. Start with a fictional example.</p>
+<h2>Check a message</h2>
+<p>Open the project account from a saved address. Compare the sender with the published contact. Confirm any change of address or payment instructions through a channel you already trust. An email display name is insufficient.</p>
+<h2>Text signing key</h2>
+<p>Ed25519 public key for the current home page and offline edition</p>
+<code>c97288ec4b5f566c78caddda7a5a55fae858aa1da3290a9e84cc6e16e6c39407</code>
+<p>SHA-256 of the 32 public key bytes</p>
+<code>1998d021108f8a29e7444c8d7ab70c093d86c42132410c6eeaa002c3cf1cd8c1</code>
+<p>Open “Check the text signature” in the footer and save the text, signature and public key. Compare the key with a copy obtained independently. Run the command below in that folder with OpenSSL 3.</p>
+<code>openssl pkeyutl -verify -pubin -inkey edition.pem -rawin -in page.txt -sigfile page.sig</code>
+<h2>What this key covers</h2>
+<p>Each new signed edition receives a fresh key. Keep the corresponding public key with each saved edition. The signature covers the initial page text only. It does not authenticate email, downloadable reports or the identity of the publisher. A key obtained from this same site cannot establish authorship on its own.</p></article></main><div class="return"><a href="/#colophon">← Return to Elligator</a></div></body></html>

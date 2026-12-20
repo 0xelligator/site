@@ -1,0 +1,9 @@
+/* ONCE public Sepolia replay and site-specific EUR examples. Apache-2.0. */
+const books = {
+  "sepolia.once": "ONCE/1 challenge-7742902699 test-USDC 6\ncredit 84532:0x102a1058bc3316d38a2c0c6e646e06ddcae929321329d3313dfb19c2a636e176:2 10000\nclaim demo-1 10000 84532:0x102a1058bc3316d38a2c0c6e646e06ddcae929321329d3313dfb19c2a636e176:2\nclaim demo-2 10000 84532:0x102a1058bc3316d38a2c0c6e646e06ddcae929321329d3313dfb19c2a636e176:2\n",
+  "sepolia.proof": "ONCE-PROOF/1 748fb33ef5e4fad842f541b74a3b4367ecd7bdb621f853ac74395d3e2e5dea72 demo-2 10000 0 10000\nbound demo-1 demo-2\nothers\nlow demo-2 84532:0x102a1058bc3316d38a2c0c6e646e06ddcae929321329d3313dfb19c2a636e176:2 10000\nhigh demo-1 84532:0x102a1058bc3316d38a2c0c6e646e06ddcae929321329d3313dfb19c2a636e176:2 10000\n",
+  "three.bundle": "ONCE/1 day-17 EUR 2\ncredit P1 10000\nclaim A 5000 P1\nONCE/1 day-17 EUR 2\ncredit P1 10000\nclaim B 5000 P1\nONCE/1 day-17 EUR 2\ncredit P1 10000\nclaim C 5000 P1\n",
+  "three.audit": "ONCE-AUDIT/1 e6eecaffa1460d152327c671da6da0dd5b90790493f55e01e955698a2612b6b6\nconflict A B C\nomit 1\npay B P1 5000\npay C P1 5000\nomit 2\npay A P1 5000\npay C P1 5000\nomit 3\npay A P1 5000\npay B P1 5000\nONCE-PROOF/1 fb0e0e84163cb2b268debbbf9c7d2f2d93eebfe1cf3d77fd6f8b8e935391517a A 5000 0 5000\nbound A B C\nothers\nlow A P1 5000\nlow B P1 5000\nhigh B P1 5000\nhigh C P1 5000\n",
+  "fixed.bundle": "ONCE/1 day-17 EUR 2\ncredit P1 10000\nclaim A 5000 P1\nONCE/1 day-17 EUR 2\ncredit P1 10000\ncredit P2 5000\nclaim B 5000 P1 P2\nONCE/1 day-17 EUR 2\ncredit P1 10000\nclaim C 5000 P1\n",
+  "fixed.audit": "ONCE-AUDIT/1 5a5ebaf953571a1b6a4ffb1cf5466d4bf38252c32fce5c679ae3b634afc9ffaf\nconflict\nONCE-PROOF/1 fe760505dd09d528286864d4b7ef68fd57cf342e75acfb63aa5acda67d6f7d46 A 0 0 0\nbound\nothers\nlow A P1 5000\nlow B P2 5000\nlow C P1 5000\nhigh A P1 5000\nhigh B P2 5000\nhigh C P1 5000\n"
+};

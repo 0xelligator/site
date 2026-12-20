@@ -1,0 +1,31 @@
+Elligator / 0xelligator
+
+WITNESS and ONCE are experimental, unaudited public exhibits.
+Their code and examples are distributed under the Apache License, Version 2.0.
+https://www.apache.org/licenses/LICENSE-2.0
+A local copy is included in apache-2.0.txt.
+
+WITNESS
+Copyright 2026 witness-protocol contributors
+https://github.com/0xelligator/witness/tree/d8603757275bd743b77b96acc6381e71c6490afd
+The site extracts the verifier, replay checker and sample data from docs/index.html.
+The interface and local adapter have been replaced. The checks are unchanged.
+
+ONCE
+https://github.com/0xelligator/once/tree/0efa9d7adcca9c6650f5762b1571dc27d6991a51
+The site uses the original studio/engine.js and the sepolia fixture.
+The three-invoice EUR cases and certificates were generated for this site.
+An additional synthetic control removes the second claim from the test transfer.
+
+Type
+Source Serif 4, IBM Plex Sans, IBM Plex Mono. SIL Open Font License 1.1.
+See source-serif-4-LICENSE.txt, ibm-plex-sans-LICENSE.txt and ibm-plex-mono-LICENSE.txt.
+
+Cover artwork
+Elligator / 0xelligator
+The Overlap is from ONCE assets/once.png.
+Counterparts is from WITNESS assets/witness-counterparts-1280x640.png.
+Early cutoff is a detail of Counterparts. The covers are displayed in WebP.
+
+Newsreader is distributed under the SIL Open Font License in newsreader-OFL.txt.
+Inter Tight is distributed under the SIL Open Font License in intertight-OFL.txt.
