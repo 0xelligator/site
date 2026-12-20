@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Elligator | Evidence for agent payments</title>
+  <meta name="description" content="Investigate disputed AI agent payments. Check a signed receipt, compare transfer records and spot competing claims. Request a written audit.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Elligator">
+  <meta property="og:title" content="Did the agent pay?">
+  <meta property="og:description" content="A merchant cannot find a €49 payment. Check the receipt and see what the records establish.">
+  <meta property="og:image" content="https://0xelligator.com/art/elligator-630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Elligator. An engraved eye looks through torn paper above the question Did the agent pay?">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Did the agent pay?">
+  <meta name="twitter:description" content="Check a signed receipt against the payment record.">
+  <meta name="twitter:image" content="https://0xelligator.com/art/elligator-600.jpg">
+  <meta name="twitter:image:alt" content="Elligator. An engraved eye looking through torn paper.">
+  <meta name="theme-color" content="#eee8e2">
+  <link rel="icon" href="art/mark.svg">
+  <link rel="preload" as="image" href="art/iris.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="art/eye-base.webp" fetchpriority="high">
+  <link rel="preload" href="fonts/newsreader.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Plex400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="signature.js"></script>
+  <script defer src="proofs/witness.js"></script>
+  <script defer src="proofs/once.js"></script>
+  <script defer src="proofs/cases.js"></script>
+  <script defer src="proofs/merchant.js"></script>
+  <script defer src="assess.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="race.js"></script>
+  <script defer src="sheets.js"></script>
+  <script defer src="receipt.js"></script>
+  <script defer src="release.js"></script>
+  <script defer src="scan.js"></script>
+  <script defer src="tear.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="seal" viewBox="0 0 16 16" fill="currentColor">
+    <path fill-rule="evenodd" transform="rotate(-9 8 8)" d="M1.5 1.5H14.5V14.5H1.5ZM6.625 5a1.625 1.625 0 1 1-3.25 0 1.625 1.625 0 1 1 3.25 0Z"/>
+  </symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.8-.25.8-.56v-2.16c-3.24.71-3.93-1.37-3.93-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.05-.73.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.98.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.3-5.3-5.76 0-1.28.46-2.32 1.2-3.14-.11-.3-.52-1.49.12-3.1 0 0 .98-.31 3.2 1.19a11.24 11.24 0 0 1 5.84 0c2.21-1.5 3.19-1.2 3.19-1.2.64 1.62.23 2.82.11 3.1a4.5 4.5 0 0 1 1.2 3.15c0 4.47-2.72 5.45-5.31 5.74.42.37.79 1.07.79 2.16v3.18c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.7 3.8a1 1 0 0 1 1.5-.86l13.1 8.22a1 1 0 0 1 0 1.68L7.2 21.06a1 1 0 0 1-1.5-.86Z"/></symbol>
+  <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M16 5V3H4v13h1"/></symbol>
+</svg>
+<!-- One print supplies the iris and the stock. Two unprinted margins repeat
+     at different intervals. The first 18 units of each edge overlap. -->
+<svg class="stock" aria-hidden="true" focusable="false">
+  <defs>
+    <image id="print" width="1536" height="260" href="art/stock.webp"/>
+    <!-- Fixed lid opening, in a 400 by 190 region of the new plate. -->
+    <clipPath id="lids" clipPathUnits="objectBoundingBox">
+      <path transform="scale(.0025 .005263157895)" d="M8 126 C85 88 177 36 246 33 C322 24 355 65 377 136 Q369 147 339 142 C251 181 96 181 8 126Z"/>
+    </clipPath>
+    <linearGradient id="across"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+    <linearGradient id="down" x2="0" y2="100%"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+    <mask id="selvedge" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="170">
+      <rect width="18" height="170" fill="url(#across)"/>
+    </mask>
+    <mask id="fold" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="18">
+      <rect width="360" height="18" fill="url(#down)"/>
+    </mask>
+    <g id="margin-a">
+      <use href="#print" x="-14" y="-89"/>
+      <g mask="url(#selvedge)"><use href="#print" x="-364" y="-89"/></g>
+    </g>
+    <pattern id="fibre-a" patternTransform="matrix(1 .06 .24 1 0 0)" patternUnits="userSpaceOnUse" width="350" height="143" overflow="hidden">
+      <use href="#margin-a"/>
+      <g mask="url(#fold)"><use href="#margin-a" y="-143"/></g>
+    </pattern>
+    <g id="margin-b">
+      <use href="#print" x="-1278" y="-91"/>
+      <g mask="url(#selvedge)"><use href="#print" x="-1511" y="-91"/></g>
+    </g>
+    <pattern id="fibre-b" patternTransform="matrix(1 -.04 -.18 1 0 0)" patternUnits="userSpaceOnUse" width="233" height="107" overflow="hidden">
+      <use href="#margin-b"/>
+      <g mask="url(#fold)"><use href="#margin-b" y="-107"/></g>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#fibre-a)"/><rect width="100%" height="100%" fill="url(#fibre-b)" opacity=".34"/>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar">
+  <button class="brand" type="button" aria-label="Elligator, how the mark is drawn" aria-haspopup="dialog" aria-controls="construction"><svg aria-hidden="true"><use href="#seal"/></svg>Elligator</button>
+  <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  <nav aria-label="Main" id="nav">
+    <svg class="stock" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#fibre-a)"/><rect width="100%" height="100%" fill="url(#fibre-b)" opacity=".34"/></svg>
+    <a href="#work">Work</a>
+    <a href="#sample">Sample report</a>
+
+    <div class="catalogue">
+      <button type="button" id="exhibit-toggle" aria-expanded="false" aria-controls="exhibit-index">Research<svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M1.5 4 6 8.5 10.5 4"/></svg></button>
+      <div id="exhibit-index" hidden>
+        <svg class="stock" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#fibre-a)"/><rect width="100%" height="100%" fill="url(#fibre-b)" opacity=".34"/></svg>
+        <button type="button" class="sample" data-case="order" aria-haspopup="dialog" aria-controls="demo">
+          <span class="index-no">001</span>
+          <span><strong>WITNESS</strong>Check a receipt</span>
+          <span class="study" aria-hidden="true">
+            <img src="art/witness-study.svg" width="370" height="306" alt="">
+            <img class="trace" src="art/witness-trace.svg" width="370" height="306" alt="">
+          </span>
+        </button>
+        <button type="button" class="sample" data-case="gap" aria-haspopup="dialog" aria-controls="demo">
+          <span class="index-no">002</span>
+          <span><strong>ONCE</strong>Find the gap</span>
+          <span class="study" aria-hidden="true">
+            <img src="art/once-study.svg" width="396" height="306" alt="">
+            <img class="trace" src="art/once-trace.svg" width="396" height="306" alt="">
+          </span>
+        </button>
+        <a class="sample race-entry" href="#failures">
+          <span class="index-no">003</span>
+          <span><strong>Agent payment failures</strong>Test a retry</span>
+          <span class="study" aria-hidden="true"><img src="art/retry-two.svg" width="420" height="192" alt=""></span>
+        </a>
+        <div class="research-links">
+          <a href="#exhibits">Open exhibits</a><a href="#pack">Evidence Pack</a>
+          <a href="#reproduction">Independent reproduction</a>
+          <a href="#records">Public records</a><a href="https://github.com/0xelligator" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+    <a href="about/">About</a>
+  </nav>
+  <a href="#pilot" class="button small pilot"><span>Request a written audit</span><span>Written audit</span></a>
+</div></header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <figure id="witness-plate" aria-labelledby="fig-title">
+      <div id="engraving" role="img" aria-label="An engraved eye looking straight out through torn cotton paper.">
+        <img class="impression" src="art/eye-base.webp" width="2115" height="744" fetchpriority="high" alt="">
+        <div id="aperture" aria-hidden="true">
+          <div id="iris">
+            <img src="art/iris.webp" width="98" height="116" fetchpriority="high" alt="">
+          </div>
+        </div>
+        <div class="cuts" aria-hidden="true"></div>
+        <canvas id="underprint" aria-hidden="true"></canvas>
+      </div>
+      <button id="inspect-print" type="button" aria-pressed="false" aria-label="Inspect the hidden print" aria-describedby="print-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Escape" hidden></button>
+      <span class="print-note" id="print-help">Move the pointer over the engraving or tap it to inspect the paper beneath. Use the arrow keys to visit each inscription. Press Escape to close.</span>
+      <span class="print-note" id="reading" role="status" aria-atomic="true"></span>
+      <figcaption class="folio">
+        <a id="missing" href="absence/" aria-label="Fig. 01 The witness. What did the witness miss?"><span id="fig-title">Fig. 01 <span>The witness</span></span></a>
+      </figcaption>
+    </figure>
+    <div class="intro">
+      <h1 id="headline">Did the <span>agent pay?</span></h1>
+      <p>An AI agent reports a €49 payment. The merchant can’t find it. <br>Elligator checks the signed receipt against the transfer record.</p>
+      <div class="actions">
+        <a class="button solid" id="verify-receipt" href="#receipt">Check the receipt</a>
+        <a class="button outline" href="#pilot">Request a written audit</a>
+      </div>
+    </div>
+    <div class="register folio" role="group" aria-label="Public demos">
+      <span>Local verification</span><span>No wallet required</span><a href="#exhibits">Open-source verifiers</a>
+    </div>
+  </section>
+  <section id="receipt" aria-labelledby="receipt-title" tabindex="-1">
+    <div class="receipt-sheet">
+      <div class="receipt-record">
+        <div class="receipt-id"><h2 id="receipt-title">Signed receipt</h2><span>WITNESS / DEMO</span></div>
+        <dl>
+          <div><dt>Merchant</dt><dd id="receipt-merchant"></dd></div>
+          <div><dt>Order</dt><dd id="receipt-order"></dd></div>
+          <div><dt>Amount</dt><dd id="receipt-amount"></dd></div>
+        </dl>
+        <div class="receipt-sign"><span>Ed25519 signature</span><code id="receipt-bytes"></code></div>
+      </div>
+      <div class="receipt-result">
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="receipt-state">Checking signature</h3>
+          <p id="receipt-note-live">Checking the sample against its included public key.</p>
+        </div>
+        <button id="alter-amount" type="button" class="button solid" disabled>Change one amount</button>
+        <button type="button" class="sample-report" aria-haspopup="dialog" aria-controls="report">Read the sample report</button>
+      </div>
+    </div>
+    <div class="receipt-download">
+      <a class="text-link offline" download="Elligator-offline.html" href="Elligator-offline.html"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download offline demo</a>
+      <span class="fine">Fictional order. Checked on your device.</span>
+    </div>
+<p id="manual" hidden class="fine">If the download does not start, <a href="Elligator-offline.html" target="_blank" rel="noopener">open the standalone file</a> and save it as HTML.</p>
+  </section>
+  <section id="experiment" class="sheet-row" aria-labelledby="experiment-title">
+    <div>
+      <div class="ref">Order 1049 &nbsp; / &nbsp; Simulation</div>
+      <h2 id="experiment-title">The missing transfer</h2>
+      <p>Uncheck the transfer record to see why a signed receipt alone can’t confirm payment.</p>
+      <p class="lab-note">Only the receipt carries a signature. The other three records are fictional entries for this exercise.</p>
+      <a class="text-link" href="#sample">Read the four-page report</a>
+    </div>
+    <div>
+      <div class="case-plate" aria-hidden="true"><div class="case-print"><img class="impression" src="art/eye-base.webp" width="2115" height="744" alt=""><div class="still-eye"><div class="still-iris"><img src="art/iris.webp" alt=""></div></div><div class="cuts"></div></div></div>
+      <fieldset id="pieces"><legend>Records in your report</legend>
+        <label><input type="checkbox" checked value="receipt"><span>Signed receipt<small id="case-amount">Example Store · Order 1049</small></span></label>
+        <label><input type="checkbox" checked value="transfer"><span>Transfer record<small>€49 credited · Order 1049</small></span></label>
+        <label><input type="checkbox" checked value="mandate"><span>Spending mandate<small>€50 limit · Example Store</small></span></label>
+        <label><input type="checkbox" checked value="delivery"><span>Delivery confirmation<small>Order 1049 · Marked delivered</small></span></label>
+      </fieldset>
+      <div class="case-output" aria-live="polite" aria-atomic="true"><div class="ref" id="case-count"></div><h3 id="case-result"></h3><p id="case-lines"></p></div>
+      <div class="actions"><button type="button" class="button solid" id="save-case" disabled>Download my report</button><button type="button" class="text-link" id="restore-case">Restore all records</button></div>
+      <p class="lab-note">One-page PDF · Created on this device</p>
+    </div>
+  </section>
+  <section id="work" class="sheet-row" aria-labelledby="cases-heading">
+    <h2 id="cases-heading">Payment disputes</h2>
+    <table><thead><tr><th scope="col">Situation</th><th scope="col">What we check</th></tr></thead>
+      <tbody>
+        <tr><td>A merchant cannot find a payment.</td><td><button type="button" data-case="matched" aria-haspopup="dialog" aria-controls="demo">Recorded transfer</button></td></tr>
+        <tr><td>An agent retries after a timeout.</td><td><a href="#failures">Duplicate payments</a></td></tr>
+        <tr><td>Several invoices cite one transfer.</td><td><button type="button" data-case="gap" aria-haspopup="dialog" aria-controls="demo">Payment allocation</button></td></tr>
+        <tr><td>A signed receipt looks suspicious.</td><td><a href="#receipt">Receipt integrity</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="sample" class="sheet-row" aria-labelledby="sample-heading">
+    <div class="sample-text">
+      <div class="ref">Sample report &nbsp; / &nbsp; 001</div>
+      <h2 id="sample-heading">Order 1049</h2>
+      <p>The €49 receipt is intact. The merchant has no matching transfer on file. This sample audit shows how to verify the receipt and which record to request next.</p>
+      <div class="chapter-list" aria-label="Sample report pages" role="group">
+        <button type="button" data-page="0" aria-pressed="true"><span>01</span>Findings</button>
+        <button type="button" data-page="1" aria-pressed="false"><span>02</span>Receipt comparison</button>
+        <button type="button" data-page="2" aria-pressed="false"><span>03</span>Open questions</button>
+        <button type="button" data-page="3" aria-pressed="false"><span>04</span>Verification instructions</button>
+      </div>
+      <a class="dashboard-link" href="sample-audit/"><span>Open sample audit</span><small>4 sample cases</small></a>
+      <div class="report-actions"><a class="button solid" href="records/Elligator-Review-001.pdf" download="Elligator-Review-001.pdf">Download PDF<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a class="kit" href="records/order-1049.zip" download="order-1049.zip">Evidence files (.zip)</a></div>
+    </div>
+    <div class="proof-preview">
+      <div hidden id="print-sources"><img src="art/review-1.webp" alt="" loading="lazy"><img src="art/review-2.webp" alt="" loading="lazy"><img src="art/review-3.webp" alt="" loading="lazy"><img src="art/review-4.webp" alt="" loading="lazy"></div>
+      <button type="button" class="folio-cover" aria-label="Read the sample report at full size" aria-haspopup="dialog" aria-controls="report"><img src="art/review-1.webp" width="919" height="1300" loading="lazy" alt="Fictional order 1049. The original receipt verifies. Payment remains unconfirmed."></button>
+      <div class="leaf-controls">
+          <button type="button" class="turn" data-turn="-1" aria-label="Previous report page" disabled>←</button>
+          <output aria-live="polite" id="sample-count">01 / 04</output>
+          <button type="button" class="turn" data-turn="1" aria-label="Next report page">→</button>
+        </div>
+      <button type="button" class="sample-report" aria-haspopup="dialog" aria-controls="report">Read the sample report</button>
+    </div>
+  </section>
+  <section class="wrap exhibits" id="exhibits" aria-labelledby="open-title">
+    <div class="section-top">
+      <h2 id="open-title">Open exhibits</h2>
+    </div>
+    <div class="exhibit-list">
+      <article id="witness">
+        <div class="exhibit-text">
+          <div class="ref">Exhibit 001</div>
+          <h3>WITNESS</h3>
+          <h4>Was the receipt altered?</h4>
+          <p>Check whether a signed receipt has changed since it was issued.</p>
+          <div class="links">
+            <button type="button" class="text-link test" data-case="order" aria-haspopup="dialog" aria-controls="demo">
+              <span>Check a receipt</span>
+              <span class="study" aria-hidden="true">
+                <img src="art/witness-study.svg" width="370" height="306" alt="">
+                <img class="trace" src="art/witness-trace.svg" width="370" height="306" alt="">
+              </span>
+            </button>
+            <a class="text-link repo" href="https://github.com/0xelligator/witness" target="_blank" rel="noopener" aria-label="WITNESS on GitHub">GitHub<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></a>
+          </div>
+        </div>
+      </article>
+      <article id="once">
+        <div class="exhibit-text">
+          <div class="ref">Exhibit 002</div>
+          <h3>ONCE</h3>
+          <h4>Was the same money counted twice?</h4>
+          <p>Three invoices claim €150 against a single €100 payment. ONCE identifies the €50 shortfall.</p>
+          <div class="links">
+            <button type="button" class="text-link test" data-case="gap" aria-haspopup="dialog" aria-controls="demo">
+              <span>Find the gap</span>
+              <span class="study" aria-hidden="true">
+                <img src="art/once-study.svg" width="396" height="306" alt="">
+                <img class="trace" src="art/once-trace.svg" width="396" height="306" alt="">
+              </span>
+            </button>
+            <a class="text-link repo" href="https://github.com/0xelligator/once" target="_blank" rel="noopener" aria-label="ONCE on GitHub">GitHub<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9" fill="none" stroke="currentColor" stroke-width="1.35"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <details class="notes">
+      <summary><span>Reproduction notes<svg viewBox="0 0 12 7" width="12" height="7" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span><small>Both verifiers are experimental and unaudited.</small></summary>
+      <p class="instructions">Download the HTML file, disconnect and open it in a recent browser. Choose “Check a receipt” under WITNESS, then “Change one amount”. Select “Inspect evidence” to save the records. No account or installation required.</p>
+
+      <div class="sources">
+        <section aria-labelledby="receipt-note">
+          <h4 id="receipt-note">001 &nbsp; Receipt integrity</h4>
+          <p>Choose “Check a receipt” to verify the €49 example. Change the amount to €94. WITNESS checks the edited text against the original signature and rejects it.</p>
+          <p>The key belongs to a fictional example. No funds moved in this demo. Select “Original receipt bundle” to check the separate seven-receipt example.</p>
+          <a href="https://github.com/0xelligator/witness/blob/d8603757275bd743b77b96acc6381e71c6490afd/docs/index.html" rel="noopener" target="_blank">WITNESS <span>docs/index.html</span> <code>d8603757</code></a>
+        </section>
+        <section aria-labelledby="allocation-note">
+          <h4 id="allocation-note">002 &nbsp; Payment allocation</h4>
+          <p>Choose “Find the gap”. Three €50 invoices share one €100 payment. Select “Add a €50 payment” to cover invoice B. The shortfall drops to €0.</p>
+          <p>This example uses fictional euro amounts and the public ONCE verifier. It cannot establish ownership or settlement.</p>
+          <a href="https://github.com/0xelligator/once/blob/0efa9d7adcca9c6650f5762b1571dc27d6991a51/studio/engine.js" rel="noopener" target="_blank">ONCE <span>studio/engine.js</span> <code>0efa9d7a</code></a>
+        </section>
+      </div>
+    </details>
+    <noscript>Enable JavaScript to run the examples, or open either GitHub repository to verify the records independently.</noscript>
+  </section>
+  <section class="sheet-row" id="failures" aria-labelledby="apf-title">
+    <div>
+      <div class="ref">Exhibit 003 &nbsp; / &nbsp; Open catalog</div>
+      <h2 id="apf-title">Agent payment failures</h2>
+      <p>Two workers retry one $100 order. Both pass alone. Together they can pay $200.</p>
+      <p>The original authorization expired unused. What changes if the second worker reads the order after the first saves a replacement?</p>
+      <figure class="retry-figure" aria-hidden="true">
+          <img width="420" height="192" src="art/retry-two.svg" alt="">
+          <img width="420" height="192" src="art/retry-one.svg" alt="">
+          <figcaption><span>One order</span><span id="race-entries">Two charges</span></figcaption>
+        </figure>
+        <details class="apf-method"><summary>Model and limits</summary>
+        <p>With no worker stops, separate reads and saves yield 18 complete schedules. In 12, both reads precede the first save and the order pays twice. Six reuse one token, including the two strictly sequential schedules. With an atomic claim, 0 of 6 pay twice.</p>
+        <p>Exhaustive counts in a small bounded model, not production failure probabilities.</p>
+        <p>All ten cases and the retry model use synthetic vectors. There are no archived on-chain proofs. These checks model application decisions only. They do not authenticate signatures, prove chain finality, establish delivery or test a deployed protocol or named service.</p>
+        <p>The standalone catalog uses Python 3.10+ and the standard library. Run <code>python3 run_all.py</code> or add <code>--json</code> for deterministic output. The suite includes 28 unit tests. <code>sqlite_check.py</code> compares all 24 outcomes using two SQLite connections and uniqueness constraints.</p>
+        <p>The standalone <code>demo.html</code> contains 73 traces, including worker stops. It covers expired, lost and late payments under four policies (separate, atomic, fresh and hold). This page shows three examples.</p>
+        <p>Apache-2.0. CPU only. No network, account or wallet required for replay.</p>
+        <p>ERC-8183 and ERC-8004 are drafts. Experimental and unaudited.</p>
+      </details>
+      <p class="apf-note">Synthetic records only. No real transfer is verified.</p>
+    </div>
+    <div class="apf-demo">
+      <h3>One order, two workers</h3>
+      <div class="apf-total" aria-live="polite"><span id="race-method"></span><strong id="race-bill"></strong></div>
+      <div class="race-options" role="group" aria-label="Retry scenario">
+        <button type="button" data-mode="start" aria-pressed="true">Original race</button>
+        <button type="button" data-mode="move" aria-pressed="false">Move one read</button>
+        <button type="button" data-mode="atomic" aria-pressed="false">Try atomic claim</button>
+      </div>
+      <div class="race-ledger"><table aria-label="Retry sequence"><thead><tr><th>Step</th><th>Worker</th><th>Action</th><th>Paid</th></tr></thead><tbody id="race-rows"></tbody></table></div>
+      <p id="race-reason" role="status"></p>
+
+    </div>
+    <details class="apf-catalog"><summary>Explore ten payment failures</summary>
+      <p>In each synthetic case a naive check accepts the broken record. The reference check detects the failure and accepts the healthy control.</p>
+      <label>Category <select id="apf-filter"><option value="">All categories</option><option>x402</option><option>ERC-3009</option><option>Batch channel</option><option>ERC-8183</option><option>ERC-8004</option><option>Allocation</option></select></label> <span id="apf-count" role="status"></span>
+      <div id="apf-list"><details data-category="x402"><summary><small>APF-01 / x402</small>Retry before expiry</summary><p><strong>Naive check</strong> No transfer found. Retry.</p><p><strong>Finding</strong> The first authorization can still settle.</p></details>
+<details data-category="x402"><summary><small>APF-02 / x402</small>Second charge on retry</summary><p><strong>Naive check</strong> Both nonces are unique.</p><p><strong>Finding</strong> One order owes 40 but pays 80.</p></details>
+<details data-category="ERC-3009"><summary><small>APF-03 / ERC-3009</small>Cancellation counted as payment</summary><p><strong>Naive check</strong> The nonce was consumed.</p><p><strong>Finding</strong> Cancellation moved no funds.</p></details>
+<details data-category="ERC-3009"><summary><small>APF-04 / ERC-3009</small>Inclusive expiry</summary><p><strong>Naive check</strong> The timestamp fits.</p><p><strong>Finding</strong> Execution at the upper bound is too late.</p></details>
+<details data-category="Batch channel"><summary><small>APF-05 / Batch channel</small>Cumulative credit reused</summary><p><strong>Naive check</strong> Credit fits the signed total.</p><p><strong>Finding</strong> Only 30 of 100 remains after redeeming 70.</p></details>
+<details data-category="Batch channel"><summary><small>APF-06 / Batch channel</small>Old channel voucher</summary><p><strong>Naive check</strong> Signer and sequence pass.</p><p><strong>Finding</strong> The signed channel differs from the open one.</p></details>
+<details data-category="ERC-8183"><summary><small>APF-07 / ERC-8183</small>Premature job completion</summary><p><strong>Naive check</strong> A submission exists.</p><p><strong>Finding</strong> The job is still Submitted.</p></details>
+<details data-category="ERC-8004"><summary><small>APF-08 / ERC-8004</small>Validation for another request</summary><p><strong>Naive check</strong> The agent scored 96.</p><p><strong>Finding</strong> The score belongs to a different request.</p></details>
+<details data-category="Allocation"><summary><small>APF-09 / Allocation</small>Shared credit overallocated</summary><p><strong>Naive check</strong> Both teams fit separately.</p><p><strong>Finding</strong> They reserve 120 from one credit of 100.</p></details>
+<details data-category="Allocation"><summary><small>APF-10 / Allocation</small>Pairwise coverage</summary><p><strong>Naive check</strong> Totals and all team pairs pass.</p><p><strong>Finding</strong> Three claims need 150 from a pool of 100.</p></details>
+</div>
+      <p>For real exports, the WITNESS Evidence Pack is in private integration. A written audit can examine receipts, settlement evidence and shared allocations offline.</p>
+      <a class="text-link" id="retry-inquiry" href="#pilot">Request a written audit</a>
+    </details>
+  </section>
+  <section class="pack" id="pack" aria-labelledby="pack-title">
+    <div class="pack-head">
+      <h2 id="pack-title">For payment teams</h2>
+      <a class="button solid" id="pilot-link" href="#pilot">Request a written audit</a>
+    </div>
+    <div class="pack-spread">
+      <figure class="archive"><div class="shelf" role="group" aria-label="Evidence volumes"><button type="button" class="volume" aria-label="01 Authority" aria-pressed="false" aria-controls="record-0"><span aria-hidden="true" class="spine" style="--offset:-3cqw;--factor:112"></span><span class="jacket" aria-hidden="true"><small>ELLIGATOR　 /　 01</small><strong>Authority</strong><svg viewBox="-200 -220 400 440" fill="none" stroke="currentColor"><defs><path id="curve-0" d="M190.0 0.0L188.1 13.2L182.6 25.3L174.0 35.6L162.8 43.4L149.9 48.5L135.9 50.7L121.8 50.4L108.0 48.0L95.1 44.2L83.5 39.7L73.6 35.0L65.6 30.7L59.8 27.1L56.3 24.5L55.4 23.0L57.1 22.5L61.4 23.1L68.1 24.7L76.8 27.3L87.2 31.0L98.6 36.0L110.3 42.4L121.7 50.5L132.0 60.3L140.2 71.7L145.8 84.4L148.2 97.8L147.0 111.2L142.3 123.7L134.4 134.4L123.7 142.3L111.2 147.0L97.8 148.2L84.4 145.8L71.7 140.2L60.3 132.0L50.5 121.7L42.4 110.3L36.0 98.6L31.0 87.2L27.3 76.8L24.7 68.1L23.1 61.4L22.5 57.1L23.0 55.4L24.5 56.3L27.1 59.8L30.7 65.6L35.0 73.6L39.7 83.5L44.2 95.1L48.0 108.0L50.4 121.8L50.7 135.9L48.5 149.9L43.4 162.8L35.6 174.0L25.3 182.6L13.2 188.1L0.0 190.0L-13.2 188.1L-25.3 182.6L-35.6 174.0L-43.4 162.8L-48.5 149.9L-50.7 135.9L-50.4 121.8L-48.0 108.0L-44.2 95.1L-39.7 83.5L-35.0 73.6L-30.7 65.6L-27.1 59.8L-24.5 56.3L-23.0 55.4L-22.5 57.1L-23.1 61.4L-24.7 68.1L-27.3 76.8L-31.0 87.2L-36.0 98.6L-42.4 110.3L-50.5 121.7L-60.3 132.0L-71.7 140.2L-84.4 145.8L-97.8 148.2L-111.2 147.0L-123.7 142.3L-134.4 134.4L-142.3 123.7L-147.0 111.2L-148.2 97.8L-145.8 84.4L-140.2 71.7L-132.0 60.3L-121.7 50.5L-110.3 42.4L-98.6 36.0L-87.2 31.0L-76.8 27.3L-68.1 24.7L-61.4 23.1L-57.1 22.5L-55.4 23.0L-56.3 24.5L-59.8 27.1L-65.6 30.7L-73.6 35.0L-83.5 39.7L-95.1 44.2L-108.0 48.0L-121.8 50.4L-135.9 50.7L-149.9 48.5L-162.8 43.4L-174.0 35.6L-182.6 25.3L-188.1 13.2L-190.0 0.0L-188.1 -13.2L-182.6 -25.3L-174.0 -35.6L-162.8 -43.4L-149.9 -48.5L-135.9 -50.7L-121.8 -50.4L-108.0 -48.0L-95.1 -44.2L-83.5 -39.7L-73.6 -35.0L-65.6 -30.7L-59.8 -27.1L-56.3 -24.5L-55.4 -23.0L-57.1 -22.5L-61.4 -23.1L-68.1 -24.7L-76.8 -27.3L-87.2 -31.0L-98.6 -36.0L-110.3 -42.4L-121.7 -50.5L-132.0 -60.3L-140.2 -71.7L-145.8 -84.4L-148.2 -97.8L-147.0 -111.2L-142.3 -123.7L-134.4 -134.4L-123.7 -142.3L-111.2 -147.0L-97.8 -148.2L-84.4 -145.8L-71.7 -140.2L-60.3 -132.0L-50.5 -121.7L-42.4 -110.3L-36.0 -98.6L-31.0 -87.2L-27.3 -76.8L-24.7 -68.1L-23.1 -61.4L-22.5 -57.1L-23.0 -55.4L-24.5 -56.3L-27.1 -59.8L-30.7 -65.6L-35.0 -73.6L-39.7 -83.5L-44.2 -95.1L-48.0 -108.0L-50.4 -121.8L-50.7 -135.9L-48.5 -149.9L-43.4 -162.8L-35.6 -174.0L-25.3 -182.6L-13.2 -188.1L-0.0 -190.0L13.2 -188.1L25.3 -182.6L35.6 -174.0L43.4 -162.8L48.5 -149.9L50.7 -135.9L50.4 -121.8L48.0 -108.0L44.2 -95.1L39.7 -83.5L35.0 -73.6L30.7 -65.6L27.1 -59.8L24.5 -56.3L23.0 -55.4L22.5 -57.1L23.1 -61.4L24.7 -68.1L27.3 -76.8L31.0 -87.2L36.0 -98.6L42.4 -110.3L50.5 -121.7L60.3 -132.0L71.7 -140.2L84.4 -145.8L97.8 -148.2L111.2 -147.0L123.7 -142.3L134.4 -134.4L142.3 -123.7L147.0 -111.2L148.2 -97.8L145.8 -84.4L140.2 -71.7L132.0 -60.3L121.7 -50.5L110.3 -42.4L98.6 -36.0L87.2 -31.0L76.8 -27.3L68.1 -24.7L61.4 -23.1L57.1 -22.5L55.4 -23.0L56.3 -24.5L59.8 -27.1L65.6 -30.7L73.6 -35.0L83.5 -39.7L95.1 -44.2L108.0 -48.0L121.8 -50.4L135.9 -50.7L149.9 -48.5L162.8 -43.4L174.0 -35.6L182.6 -25.3L188.1 -13.2Z"/></defs><g transform="scale(1 1)"><use href="#curve-0" transform="rotate(0.00) scale(1.000)"/><use href="#curve-0" transform="rotate(1.11) scale(1.000)"/><use href="#curve-0" transform="rotate(2.23) scale(1.000)"/><use href="#curve-0" transform="rotate(3.34) scale(1.000)"/><use href="#curve-0" transform="rotate(4.45) scale(1.000)"/><use href="#curve-0" transform="rotate(5.57) scale(1.000)"/><use href="#curve-0" transform="rotate(6.68) scale(1.000)"/><use href="#curve-0" transform="rotate(7.80) scale(1.000)"/><use href="#curve-0" transform="rotate(8.91) scale(1.000)"/><use href="#curve-0" transform="rotate(10.02) scale(1.000)"/><use href="#curve-0" transform="rotate(11.14) scale(1.000)"/><use href="#curve-0" transform="rotate(12.25) scale(1.000)"/><use href="#curve-0" transform="rotate(13.36) scale(1.000)"/><use href="#curve-0" transform="rotate(14.48) scale(1.000)"/><use href="#curve-0" transform="rotate(15.59) scale(1.000)"/><use href="#curve-0" transform="rotate(16.70) scale(1.000)"/><use href="#curve-0" transform="rotate(17.82) scale(1.000)"/><use href="#curve-0" transform="rotate(18.93) scale(1.000)"/><use href="#curve-0" transform="rotate(20.05) scale(1.000)"/><use href="#curve-0" transform="rotate(21.16) scale(1.000)"/><use href="#curve-0" transform="rotate(22.27) scale(1.000)"/><use href="#curve-0" transform="rotate(23.39) scale(1.000)"/></g><circle r="26"/><circle r="29"/><circle r="6" fill="currentColor"/></svg></span></button>
+<button type="button" class="volume" aria-label="02 Allocation" aria-pressed="false" aria-controls="record-1"><span aria-hidden="true" class="spine" style="--offset:-117cqw;--factor:104"></span><span class="jacket" aria-hidden="true"><small>ELLIGATOR　 /　 02</small><strong>Allocation</strong><svg viewBox="-200 -220 400 440" fill="none" stroke="currentColor"><defs><path id="curve-1" d="M195.0 0.0L194.7 8.6L193.9 17.1L192.5 25.5L190.5 33.8L188.1 41.8L185.1 49.7L181.6 57.2L177.7 64.4L173.4 71.3L168.7 77.7L163.7 83.8L158.3 89.4L152.7 94.5L146.9 99.2L140.9 103.4L134.8 107.1L128.6 110.3L122.3 113.1L116.0 115.3L109.7 117.1L103.5 118.5L97.4 119.4L91.4 119.9L85.5 120.0L79.8 119.7L74.3 119.1L68.9 118.2L63.8 116.9L58.9 115.4L54.3 113.7L49.9 111.8L45.7 109.6L41.8 107.4L38.1 105.0L34.6 102.4L31.4 99.8L28.4 97.2L25.7 94.5L23.1 91.8L20.8 89.1L18.6 86.4L16.7 83.8L14.9 81.2L13.2 78.7L11.7 76.3L10.4 74.0L9.1 71.8L8.0 69.7L7.0 67.8L6.1 66.0L5.2 64.3L4.5 62.8L3.8 61.5L3.1 60.3L2.5 59.3L2.0 58.5L1.5 57.8L1.0 57.4L0.5 57.1L0.0 57.0L-0.5 57.1L-1.0 57.4L-1.5 57.8L-2.0 58.5L-2.5 59.3L-3.1 60.3L-3.8 61.5L-4.5 62.8L-5.2 64.3L-6.1 66.0L-7.0 67.8L-8.0 69.7L-9.1 71.8L-10.4 74.0L-11.7 76.3L-13.2 78.7L-14.9 81.2L-16.7 83.8L-18.6 86.4L-20.8 89.1L-23.1 91.8L-25.7 94.5L-28.4 97.2L-31.4 99.8L-34.6 102.4L-38.1 105.0L-41.8 107.4L-45.7 109.6L-49.9 111.8L-54.3 113.7L-58.9 115.4L-63.8 116.9L-68.9 118.2L-74.3 119.1L-79.8 119.7L-85.5 120.0L-91.4 119.9L-97.4 119.4L-103.5 118.5L-109.7 117.1L-116.0 115.3L-122.3 113.1L-128.6 110.3L-134.8 107.1L-140.9 103.4L-146.9 99.2L-152.7 94.5L-158.3 89.4L-163.7 83.8L-168.7 77.7L-173.4 71.3L-177.7 64.4L-181.6 57.2L-185.1 49.7L-188.1 41.8L-190.5 33.8L-192.5 25.5L-193.9 17.1L-194.7 8.6L-195.0 0.0L-194.7 -8.6L-193.9 -17.1L-192.5 -25.5L-190.5 -33.8L-188.1 -41.8L-185.1 -49.7L-181.6 -57.2L-177.7 -64.4L-173.4 -71.3L-168.7 -77.7L-163.7 -83.8L-158.3 -89.4L-152.7 -94.5L-146.9 -99.2L-140.9 -103.4L-134.8 -107.1L-128.6 -110.3L-122.3 -113.1L-116.0 -115.3L-109.7 -117.1L-103.5 -118.5L-97.4 -119.4L-91.4 -119.9L-85.5 -120.0L-79.8 -119.7L-74.3 -119.1L-68.9 -118.2L-63.8 -116.9L-58.9 -115.4L-54.3 -113.7L-49.9 -111.8L-45.7 -109.6L-41.8 -107.4L-38.1 -105.0L-34.6 -102.4L-31.4 -99.8L-28.4 -97.2L-25.7 -94.5L-23.1 -91.8L-20.8 -89.1L-18.6 -86.4L-16.7 -83.8L-14.9 -81.2L-13.2 -78.7L-11.7 -76.3L-10.4 -74.0L-9.1 -71.8L-8.0 -69.7L-7.0 -67.8L-6.1 -66.0L-5.2 -64.3L-4.5 -62.8L-3.8 -61.5L-3.1 -60.3L-2.5 -59.3L-2.0 -58.5L-1.5 -57.8L-1.0 -57.4L-0.5 -57.1L-0.0 -57.0L0.5 -57.1L1.0 -57.4L1.5 -57.8L2.0 -58.5L2.5 -59.3L3.1 -60.3L3.8 -61.5L4.5 -62.8L5.2 -64.3L6.1 -66.0L7.0 -67.8L8.0 -69.7L9.1 -71.8L10.4 -74.0L11.7 -76.3L13.2 -78.7L14.9 -81.2L16.7 -83.8L18.6 -86.4L20.8 -89.1L23.1 -91.8L25.7 -94.5L28.4 -97.2L31.4 -99.8L34.6 -102.4L38.1 -105.0L41.8 -107.4L45.7 -109.6L49.9 -111.8L54.3 -113.7L58.9 -115.4L63.8 -116.9L68.9 -118.2L74.3 -119.1L79.8 -119.7L85.5 -120.0L91.4 -119.9L97.4 -119.4L103.5 -118.5L109.7 -117.1L116.0 -115.3L122.3 -113.1L128.6 -110.3L134.8 -107.1L140.9 -103.4L146.9 -99.2L152.7 -94.5L158.3 -89.4L163.7 -83.8L168.7 -77.7L173.4 -71.3L177.7 -64.4L181.6 -57.2L185.1 -49.7L188.1 -41.8L190.5 -33.8L192.5 -25.5L193.9 -17.1L194.7 -8.6Z"/></defs><g transform="scale(1 1)"><use href="#curve-1" transform="rotate(0.00) scale(1.000)"/><use href="#curve-1" transform="rotate(1.91) scale(1.000)"/><use href="#curve-1" transform="rotate(3.83) scale(1.000)"/><use href="#curve-1" transform="rotate(5.74) scale(1.000)"/><use href="#curve-1" transform="rotate(7.66) scale(1.000)"/><use href="#curve-1" transform="rotate(9.57) scale(1.000)"/><use href="#curve-1" transform="rotate(11.48) scale(1.000)"/><use href="#curve-1" transform="rotate(13.40) scale(1.000)"/><use href="#curve-1" transform="rotate(15.31) scale(1.000)"/><use href="#curve-1" transform="rotate(17.23) scale(1.000)"/><use href="#curve-1" transform="rotate(19.14) scale(1.000)"/><use href="#curve-1" transform="rotate(21.05) scale(1.000)"/><use href="#curve-1" transform="rotate(22.97) scale(1.000)"/><use href="#curve-1" transform="rotate(24.88) scale(1.000)"/><use href="#curve-1" transform="rotate(26.80) scale(1.000)"/><use href="#curve-1" transform="rotate(28.71) scale(1.000)"/><use href="#curve-1" transform="rotate(30.63) scale(1.000)"/><use href="#curve-1" transform="rotate(32.54) scale(1.000)"/><use href="#curve-1" transform="rotate(34.45) scale(1.000)"/><use href="#curve-1" transform="rotate(36.37) scale(1.000)"/><use href="#curve-1" transform="rotate(38.28) scale(1.000)"/><use href="#curve-1" transform="rotate(40.20) scale(1.000)"/><use href="#curve-1" transform="rotate(42.11) scale(1.000)"/><use href="#curve-1" transform="rotate(44.02) scale(1.000)"/><use href="#curve-1" transform="rotate(45.94) scale(1.000)"/><use href="#curve-1" transform="rotate(47.85) scale(1.000)"/><use href="#curve-1" transform="rotate(49.77) scale(1.000)"/><use href="#curve-1" transform="rotate(51.68) scale(1.000)"/><use href="#curve-1" transform="rotate(53.59) scale(1.000)"/><use href="#curve-1" transform="rotate(55.51) scale(1.000)"/><use href="#curve-1" transform="rotate(57.42) scale(1.000)"/><use href="#curve-1" transform="rotate(59.34) scale(1.000)"/><use href="#curve-1" transform="rotate(61.25) scale(1.000)"/><use href="#curve-1" transform="rotate(63.16) scale(1.000)"/><use href="#curve-1" transform="rotate(65.08) scale(1.000)"/><use href="#curve-1" transform="rotate(66.99) scale(1.000)"/><use href="#curve-1" transform="rotate(68.91) scale(1.000)"/><use href="#curve-1" transform="rotate(70.82) scale(1.000)"/><use href="#curve-1" transform="rotate(72.73) scale(1.000)"/><use href="#curve-1" transform="rotate(74.65) scale(1.000)"/><use href="#curve-1" transform="rotate(76.56) scale(1.000)"/><use href="#curve-1" transform="rotate(78.48) scale(1.000)"/><use href="#curve-1" transform="rotate(80.39) scale(1.000)"/><use href="#curve-1" transform="rotate(82.30) scale(1.000)"/><use href="#curve-1" transform="rotate(84.22) scale(1.000)"/><use href="#curve-1" transform="rotate(86.13) scale(1.000)"/><use href="#curve-1" transform="rotate(88.05) scale(1.000)"/><use href="#curve-1" transform="rotate(89.96) scale(1.000)"/><use href="#curve-1" transform="rotate(91.88) scale(1.000)"/><use href="#curve-1" transform="rotate(93.79) scale(1.000)"/><use href="#curve-1" transform="rotate(95.70) scale(1.000)"/><use href="#curve-1" transform="rotate(97.62) scale(1.000)"/><use href="#curve-1" transform="rotate(99.53) scale(1.000)"/><use href="#curve-1" transform="rotate(101.45) scale(1.000)"/><use href="#curve-1" transform="rotate(103.36) scale(1.000)"/><use href="#curve-1" transform="rotate(105.27) scale(1.000)"/><use href="#curve-1" transform="rotate(107.19) scale(1.000)"/><use href="#curve-1" transform="rotate(109.10) scale(1.000)"/><use href="#curve-1" transform="rotate(111.02) scale(1.000)"/><use href="#curve-1" transform="rotate(112.93) scale(1.000)"/><use href="#curve-1" transform="rotate(114.84) scale(1.000)"/><use href="#curve-1" transform="rotate(116.76) scale(1.000)"/><use href="#curve-1" transform="rotate(118.67) scale(1.000)"/><use href="#curve-1" transform="rotate(120.59) scale(1.000)"/></g><circle r="26"/><circle r="29"/><circle r="6" fill="currentColor"/></svg></span></button>
+<button type="button" class="volume" aria-label="03 Execution" aria-pressed="false" aria-controls="record-2"><span aria-hidden="true" class="spine" style="--offset:-222cqw;--factor:101"></span><span class="jacket" aria-hidden="true"><small>ELLIGATOR　 /　 03</small><strong>Execution</strong><svg viewBox="-200 -220 400 440" fill="none" stroke="currentColor"><defs><path id="curve-2" d="M185.0 0.0L180.9 14.8L169.3 27.0L151.8 34.6L130.8 37.0L108.5 34.9L87.1 29.7L68.4 23.3L53.8 17.5L44.5 13.3L41.5 11.1L45.2 10.7L55.3 11.7L70.9 14.0L90.3 17.9L111.4 24.1L131.8 33.3L148.8 45.9L160.1 61.3L164.1 77.6L160.2 92.5L149.3 103.3L133.1 108.0L114.2 105.9L94.8 97.5L76.6 84.5L60.6 69.3L47.6 54.4L37.8 42.1L31.9 33.8L30.4 30.4L33.8 31.9L42.1 37.8L54.4 47.6L69.3 60.6L84.5 76.6L97.5 94.8L105.9 114.2L108.0 133.1L103.3 149.3L92.5 160.2L77.6 164.1L61.3 160.1L45.9 148.8L33.3 131.8L24.1 111.4L17.9 90.3L14.0 70.9L11.7 55.3L10.7 45.2L11.1 41.5L13.3 44.5L17.5 53.8L23.3 68.4L29.7 87.1L34.9 108.5L37.0 130.8L34.6 151.8L27.0 169.3L14.8 180.9L0.0 185.0L-14.8 180.9L-27.0 169.3L-34.6 151.8L-37.0 130.8L-34.9 108.5L-29.7 87.1L-23.3 68.4L-17.5 53.8L-13.3 44.5L-11.1 41.5L-10.7 45.2L-11.7 55.3L-14.0 70.9L-17.9 90.3L-24.1 111.4L-33.3 131.8L-45.9 148.8L-61.3 160.1L-77.6 164.1L-92.5 160.2L-103.3 149.3L-108.0 133.1L-105.9 114.2L-97.5 94.8L-84.5 76.6L-69.3 60.6L-54.4 47.6L-42.1 37.8L-33.8 31.9L-30.4 30.4L-31.9 33.8L-37.8 42.1L-47.6 54.4L-60.6 69.3L-76.6 84.5L-94.8 97.5L-114.2 105.9L-133.1 108.0L-149.3 103.3L-160.2 92.5L-164.1 77.6L-160.1 61.3L-148.8 45.9L-131.8 33.3L-111.4 24.1L-90.3 17.9L-70.9 14.0L-55.3 11.7L-45.2 10.7L-41.5 11.1L-44.5 13.3L-53.8 17.5L-68.4 23.3L-87.1 29.7L-108.5 34.9L-130.8 37.0L-151.8 34.6L-169.3 27.0L-180.9 14.8L-185.0 0.0L-180.9 -14.8L-169.3 -27.0L-151.8 -34.6L-130.8 -37.0L-108.5 -34.9L-87.1 -29.7L-68.4 -23.3L-53.8 -17.5L-44.5 -13.3L-41.5 -11.1L-45.2 -10.7L-55.3 -11.7L-70.9 -14.0L-90.3 -17.9L-111.4 -24.1L-131.8 -33.3L-148.8 -45.9L-160.1 -61.3L-164.1 -77.6L-160.2 -92.5L-149.3 -103.3L-133.1 -108.0L-114.2 -105.9L-94.8 -97.5L-76.6 -84.5L-60.6 -69.3L-47.6 -54.4L-37.8 -42.1L-31.9 -33.8L-30.4 -30.4L-33.8 -31.9L-42.1 -37.8L-54.4 -47.6L-69.3 -60.6L-84.5 -76.6L-97.5 -94.8L-105.9 -114.2L-108.0 -133.1L-103.3 -149.3L-92.5 -160.2L-77.6 -164.1L-61.3 -160.1L-45.9 -148.8L-33.3 -131.8L-24.1 -111.4L-17.9 -90.3L-14.0 -70.9L-11.7 -55.3L-10.7 -45.2L-11.1 -41.5L-13.3 -44.5L-17.5 -53.8L-23.3 -68.4L-29.7 -87.1L-34.9 -108.5L-37.0 -130.8L-34.6 -151.8L-27.0 -169.3L-14.8 -180.9L-0.0 -185.0L14.8 -180.9L27.0 -169.3L34.6 -151.8L37.0 -130.8L34.9 -108.5L29.7 -87.1L23.3 -68.4L17.5 -53.8L13.3 -44.5L11.1 -41.5L10.7 -45.2L11.7 -55.3L14.0 -70.9L17.9 -90.3L24.1 -111.4L33.3 -131.8L45.9 -148.8L61.3 -160.1L77.6 -164.1L92.5 -160.2L103.3 -149.3L108.0 -133.1L105.9 -114.2L97.5 -94.8L84.5 -76.6L69.3 -60.6L54.4 -47.6L42.1 -37.8L33.8 -31.9L30.4 -30.4L31.9 -33.8L37.8 -42.1L47.6 -54.4L60.6 -69.3L76.6 -84.5L94.8 -97.5L114.2 -105.9L133.1 -108.0L149.3 -103.3L160.2 -92.5L164.1 -77.6L160.1 -61.3L148.8 -45.9L131.8 -33.3L111.4 -24.1L90.3 -17.9L70.9 -14.0L55.3 -11.7L45.2 -10.7L41.5 -11.1L44.5 -13.3L53.8 -17.5L68.4 -23.3L87.1 -29.7L108.5 -34.9L130.8 -37.0L151.8 -34.6L169.3 -27.0L180.9 -14.8Z"/></defs><g transform="scale(1 0.71)"><use href="#curve-2" transform="rotate(0.00) scale(1.000)"/><use href="#curve-2" transform="rotate(1.88) scale(1.000)"/><use href="#curve-2" transform="rotate(3.75) scale(1.000)"/><use href="#curve-2" transform="rotate(5.63) scale(1.000)"/><use href="#curve-2" transform="rotate(7.50) scale(1.000)"/><use href="#curve-2" transform="rotate(9.38) scale(1.000)"/><use href="#curve-2" transform="rotate(11.25) scale(1.000)"/><use href="#curve-2" transform="rotate(13.13) scale(1.000)"/><use href="#curve-2" transform="rotate(15.00) scale(1.000)"/><use href="#curve-2" transform="rotate(16.88) scale(1.000)"/><use href="#curve-2" transform="rotate(18.75) scale(1.000)"/><use href="#curve-2" transform="rotate(20.63) scale(1.000)"/><use href="#curve-2" transform="rotate(22.50) scale(1.000)"/><use href="#curve-2" transform="rotate(24.38) scale(1.000)"/><use href="#curve-2" transform="rotate(26.25) scale(1.000)"/><use href="#curve-2" transform="rotate(28.13) scale(1.000)"/></g><circle r="26"/><circle r="29"/><circle r="6" fill="currentColor"/></svg></span></button>
+<button type="button" class="volume" aria-label="04 Claim" aria-pressed="false" aria-controls="record-3"><span aria-hidden="true" class="spine" style="--offset:-323cqw;--factor:101"></span><span class="jacket" aria-hidden="true"><small>ELLIGATOR　 /　 04</small><strong>Claim</strong><svg viewBox="-200 -220 400 440" fill="none" stroke="currentColor"><defs><path id="curve-3" d="M191.0 0.0L190.0 13.4L187.0 26.4L182.1 38.6L175.6 49.5L167.7 58.9L158.8 66.7L149.2 72.6L139.2 76.8L129.2 79.1L119.3 79.9L109.8 79.2L100.8 77.3L92.4 74.4L84.8 70.7L78.0 66.6L71.8 62.2L66.5 57.7L61.9 53.4L58.1 49.4L55.0 45.8L52.8 42.7L51.3 40.2L50.7 38.3L51.0 37.0L52.1 36.4L54.1 36.4L56.9 37.0L60.5 38.2L64.9 40.0L69.9 42.4L75.4 45.4L81.3 49.1L87.4 53.6L93.5 58.8L99.3 64.9L104.6 72.0L109.2 79.9L112.8 88.7L115.2 98.4L116.0 108.7L115.2 119.5L112.5 130.4L107.9 141.3L101.3 151.7L92.9 161.3L82.9 169.6L71.5 176.5L59.0 181.7L45.9 184.8L32.7 186.0L19.6 185.1L7.2 182.3L-4.2 177.7L-14.3 171.7L-23.0 164.4L-30.0 156.1L-35.4 147.3L-39.1 138.1L-41.4 128.9L-42.4 119.7L-42.2 110.9L-41.0 102.5L-39.2 94.7L-36.9 87.5L-34.3 81.1L-31.6 75.4L-29.0 70.5L-26.5 66.5L-24.3 63.4L-22.3 61.2L-20.7 60.1L-19.5 59.9L-18.5 60.8L-17.9 62.7L-17.6 65.5L-17.6 69.4L-18.0 74.1L-18.7 79.6L-19.9 85.8L-21.6 92.5L-23.9 99.7L-27.1 107.1L-31.1 114.5L-36.1 121.8L-42.2 128.6L-49.5 134.7L-58.0 140.0L-67.5 144.0L-78.0 146.5L-89.3 147.3L-101.1 146.3L-113.0 143.2L-124.7 138.2L-135.7 131.3L-145.8 122.5L-154.5 112.3L-161.6 100.8L-166.8 88.5L-170.0 75.8L-171.1 63.2L-170.3 50.9L-167.7 39.4L-163.4 28.9L-157.8 19.7L-151.0 11.9L-143.5 5.5L-135.4 0.4L-127.0 -3.3L-118.5 -5.8L-110.2 -7.4L-102.2 -8.0L-94.7 -8.1L-87.7 -7.6L-81.5 -6.8L-76.0 -5.8L-71.4 -4.7L-67.8 -3.5L-65.1 -2.3L-63.5 -1.2L-63.0 -0.0L-63.5 1.2L-65.1 2.3L-67.8 3.5L-71.4 4.7L-76.0 5.8L-81.5 6.8L-87.7 7.6L-94.7 8.1L-102.2 8.0L-110.2 7.4L-118.5 5.8L-127.0 3.3L-135.4 -0.4L-143.5 -5.5L-151.0 -11.9L-157.8 -19.7L-163.4 -28.9L-167.7 -39.4L-170.3 -50.9L-171.1 -63.2L-170.0 -75.8L-166.8 -88.5L-161.6 -100.8L-154.5 -112.3L-145.8 -122.5L-135.7 -131.3L-124.7 -138.2L-113.0 -143.2L-101.1 -146.3L-89.3 -147.3L-78.0 -146.5L-67.5 -144.0L-58.0 -140.0L-49.5 -134.7L-42.2 -128.6L-36.1 -121.8L-31.1 -114.5L-27.1 -107.1L-23.9 -99.7L-21.6 -92.5L-19.9 -85.8L-18.7 -79.6L-18.0 -74.1L-17.6 -69.4L-17.6 -65.5L-17.9 -62.7L-18.5 -60.8L-19.5 -59.9L-20.7 -60.1L-22.3 -61.2L-24.3 -63.4L-26.5 -66.5L-29.0 -70.5L-31.6 -75.4L-34.3 -81.1L-36.9 -87.5L-39.2 -94.7L-41.0 -102.5L-42.2 -110.9L-42.4 -119.7L-41.4 -128.9L-39.1 -138.1L-35.4 -147.3L-30.0 -156.1L-23.0 -164.4L-14.3 -171.7L-4.2 -177.7L7.2 -182.3L19.6 -185.1L32.7 -186.0L45.9 -184.8L59.0 -181.7L71.5 -176.5L82.9 -169.6L92.9 -161.3L101.3 -151.7L107.9 -141.3L112.5 -130.4L115.2 -119.5L116.0 -108.7L115.2 -98.4L112.8 -88.7L109.2 -79.9L104.6 -72.0L99.3 -64.9L93.5 -58.8L87.4 -53.6L81.3 -49.1L75.4 -45.4L69.9 -42.4L64.9 -40.0L60.5 -38.2L56.9 -37.0L54.1 -36.4L52.1 -36.4L51.0 -37.0L50.7 -38.3L51.3 -40.2L52.8 -42.7L55.0 -45.8L58.1 -49.4L61.9 -53.4L66.5 -57.7L71.8 -62.2L78.0 -66.6L84.8 -70.7L92.4 -74.4L100.8 -77.3L109.8 -79.2L119.3 -79.9L129.2 -79.1L139.2 -76.8L149.2 -72.6L158.8 -66.7L167.7 -58.9L175.6 -49.5L182.1 -38.6L187.0 -26.4L190.0 -13.4Z"/></defs><g transform="scale(1 1)"><use href="#curve-3" transform="rotate(0.00) scale(1.000)"/><use href="#curve-3" transform="rotate(0.99) scale(1.000)"/><use href="#curve-3" transform="rotate(1.98) scale(1.000)"/><use href="#curve-3" transform="rotate(2.96) scale(1.000)"/><use href="#curve-3" transform="rotate(3.95) scale(1.000)"/><use href="#curve-3" transform="rotate(4.94) scale(1.000)"/><use href="#curve-3" transform="rotate(5.92) scale(1.000)"/><use href="#curve-3" transform="rotate(6.91) scale(1.000)"/><use href="#curve-3" transform="rotate(7.90) scale(1.000)"/><use href="#curve-3" transform="rotate(8.89) scale(1.000)"/><use href="#curve-3" transform="rotate(9.88) scale(1.000)"/><use href="#curve-3" transform="rotate(10.86) scale(1.000)"/><use href="#curve-3" transform="rotate(11.85) scale(1.000)"/><use href="#curve-3" transform="rotate(12.84) scale(1.000)"/><use href="#curve-3" transform="rotate(13.82) scale(1.000)"/><use href="#curve-3" transform="rotate(14.81) scale(1.000)"/><use href="#curve-3" transform="rotate(15.80) scale(1.000)"/><use href="#curve-3" transform="rotate(16.79) scale(1.000)"/><use href="#curve-3" transform="rotate(17.77) scale(1.000)"/><use href="#curve-3" transform="rotate(18.76) scale(1.000)"/><use href="#curve-3" transform="rotate(19.75) scale(1.000)"/><use href="#curve-3" transform="rotate(20.74) scale(1.000)"/><use href="#curve-3" transform="rotate(21.73) scale(1.000)"/><use href="#curve-3" transform="rotate(22.71) scale(1.000)"/><use href="#curve-3" transform="rotate(23.70) scale(1.000)"/><use href="#curve-3" transform="rotate(24.69) scale(1.000)"/><use href="#curve-3" transform="rotate(25.68) scale(1.000)"/><use href="#curve-3" transform="rotate(26.66) scale(1.000)"/><use href="#curve-3" transform="rotate(27.65) scale(1.000)"/><use href="#curve-3" transform="rotate(28.64) scale(1.000)"/><use href="#curve-3" transform="rotate(29.63) scale(1.000)"/><use href="#curve-3" transform="rotate(30.61) scale(1.000)"/></g><circle r="26"/><circle r="29"/><circle r="6" fill="currentColor"/></svg></span></button>
+<button type="button" class="volume" aria-label="05 Settlement" aria-pressed="true" aria-controls="record-4"><span aria-hidden="true" class="spine" style="--offset:0cqw;--factor:106"><b>05</b><em>Settlement</em><i><svg viewBox="-45 -45 90 90" fill="none" stroke="currentColor" stroke-width="1.1"><ellipse rx="32" ry="15" transform="rotate(0)"/><ellipse rx="32" ry="15" transform="rotate(30)"/><ellipse rx="32" ry="15" transform="rotate(60)"/><ellipse rx="32" ry="15" transform="rotate(90)"/><ellipse rx="32" ry="15" transform="rotate(120)"/><ellipse rx="32" ry="15" transform="rotate(150)"/><circle r="3" fill="currentColor"/><path d="M0 -43V-32M0 32V43"/></svg></i></span><span class="jacket" aria-hidden="true"></span></button>
+<button type="button" class="volume" aria-label="06 Uncertainty" aria-pressed="false" aria-controls="record-5"><span aria-hidden="true" class="spine" style="--offset:-865cqw;--factor:102"></span><span class="jacket" aria-hidden="true"><small>ELLIGATOR　 /　 06</small><strong>Uncertainty</strong><svg viewBox="-200 -220 400 440" fill="none" stroke="currentColor"><defs><path id="curve-5" d="M192.0 0.0L191.4 11.8L189.6 23.4L186.7 34.7L182.7 45.4L177.7 55.6L171.9 65.0L165.2 73.5L157.9 81.0L150.1 87.5L142.0 93.0L133.6 97.4L125.1 100.8L116.6 103.1L108.3 104.5L100.2 104.9L92.4 104.5L84.9 103.3L77.9 101.4L71.3 98.9L65.2 95.9L59.6 92.5L54.5 88.7L49.8 84.7L45.5 80.5L41.7 76.3L38.3 71.9L35.2 67.7L32.5 63.5L30.1 59.4L28.0 55.6L26.2 52.0L24.6 48.6L23.3 45.6L22.1 42.9L21.2 40.6L20.5 38.6L20.1 37.0L19.8 35.8L19.8 35.0L20.0 34.6L20.4 34.7L21.1 35.1L22.0 35.9L23.1 37.1L24.5 38.7L26.1 40.6L27.9 43.0L29.8 45.6L31.9 48.7L34.1 52.1L36.4 55.8L38.7 59.9L41.0 64.4L43.2 69.1L45.2 74.3L47.0 79.7L48.5 85.5L49.6 91.5L50.3 97.9L50.5 104.5L50.0 111.2L48.9 118.2L47.0 125.2L44.3 132.3L40.8 139.2L36.3 146.0L31.0 152.6L24.7 158.8L17.6 164.4L9.6 169.5L0.7 173.8L-8.8 177.3L-19.0 179.8L-29.7 181.3L-40.7 181.7L-52.0 181.0L-63.3 179.0L-74.6 175.9L-85.5 171.7L-96.0 166.3L-105.9 159.9L-115.1 152.5L-123.4 144.4L-130.7 135.5L-137.0 126.1L-142.2 116.3L-146.2 106.3L-149.1 96.3L-150.9 86.3L-151.5 76.4L-151.2 67.0L-149.9 57.9L-147.6 49.4L-144.7 41.6L-141.0 34.3L-136.7 27.8L-131.9 21.9L-126.8 16.8L-121.3 12.3L-115.7 8.5L-109.9 5.4L-104.1 2.8L-98.3 0.7L-92.5 -0.8L-86.9 -2.0L-81.4 -2.8L-76.2 -3.3L-71.2 -3.6L-66.5 -3.6L-62.2 -3.5L-58.1 -3.3L-54.4 -3.0L-51.1 -2.7L-48.2 -2.3L-45.7 -1.9L-43.7 -1.5L-42.1 -1.1L-40.9 -0.7L-40.2 -0.4L-40.0 -0.0L-40.2 0.4L-40.9 0.7L-42.1 1.1L-43.7 1.5L-45.7 1.9L-48.2 2.3L-51.1 2.7L-54.4 3.0L-58.1 3.3L-62.2 3.5L-66.5 3.6L-71.2 3.6L-76.2 3.3L-81.4 2.8L-86.9 2.0L-92.5 0.8L-98.3 -0.7L-104.1 -2.8L-109.9 -5.4L-115.7 -8.5L-121.3 -12.3L-126.8 -16.8L-131.9 -21.9L-136.7 -27.8L-141.0 -34.3L-144.7 -41.6L-147.6 -49.4L-149.9 -57.9L-151.2 -67.0L-151.5 -76.4L-150.9 -86.3L-149.1 -96.3L-146.2 -106.3L-142.2 -116.3L-137.0 -126.1L-130.7 -135.5L-123.4 -144.4L-115.1 -152.5L-105.9 -159.9L-96.0 -166.3L-85.5 -171.7L-74.6 -175.9L-63.3 -179.0L-52.0 -181.0L-40.7 -181.7L-29.7 -181.3L-19.0 -179.8L-8.8 -177.3L0.7 -173.8L9.6 -169.5L17.6 -164.4L24.7 -158.8L31.0 -152.6L36.3 -146.0L40.8 -139.2L44.3 -132.3L47.0 -125.2L48.9 -118.2L50.0 -111.2L50.5 -104.5L50.3 -97.9L49.6 -91.5L48.5 -85.5L47.0 -79.7L45.2 -74.3L43.2 -69.1L41.0 -64.4L38.7 -59.9L36.4 -55.8L34.1 -52.1L31.9 -48.7L29.8 -45.6L27.9 -43.0L26.1 -40.6L24.5 -38.7L23.1 -37.1L22.0 -35.9L21.1 -35.1L20.4 -34.7L20.0 -34.6L19.8 -35.0L19.8 -35.8L20.1 -37.0L20.5 -38.6L21.2 -40.6L22.1 -42.9L23.3 -45.6L24.6 -48.6L26.2 -52.0L28.0 -55.6L30.1 -59.4L32.5 -63.5L35.2 -67.7L38.3 -71.9L41.7 -76.3L45.5 -80.5L49.8 -84.7L54.5 -88.7L59.6 -92.5L65.2 -95.9L71.3 -98.9L77.9 -101.4L84.9 -103.3L92.4 -104.5L100.2 -104.9L108.3 -104.5L116.6 -103.1L125.1 -100.8L133.6 -97.4L142.0 -93.0L150.1 -87.5L157.9 -81.0L165.2 -73.5L171.9 -65.0L177.7 -55.6L182.7 -45.4L186.7 -34.7L189.6 -23.4L191.4 -11.8Z"/></defs><g transform="scale(1 1)"><use href="#curve-5" transform="rotate(0.00) scale(1.000)"/><use href="#curve-5" transform="rotate(1.85) scale(0.994)"/><use href="#curve-5" transform="rotate(3.69) scale(0.988)"/><use href="#curve-5" transform="rotate(5.54) scale(0.982)"/><use href="#curve-5" transform="rotate(7.38) scale(0.977)"/><use href="#curve-5" transform="rotate(9.23) scale(0.971)"/><use href="#curve-5" transform="rotate(11.08) scale(0.965)"/><use href="#curve-5" transform="rotate(12.92) scale(0.959)"/><use href="#curve-5" transform="rotate(14.77) scale(0.953)"/><use href="#curve-5" transform="rotate(16.62) scale(0.947)"/><use href="#curve-5" transform="rotate(18.46) scale(0.942)"/><use href="#curve-5" transform="rotate(20.31) scale(0.936)"/><use href="#curve-5" transform="rotate(22.15) scale(0.930)"/><use href="#curve-5" transform="rotate(24.00) scale(0.924)"/><use href="#curve-5" transform="rotate(25.85) scale(0.918)"/><use href="#curve-5" transform="rotate(27.69) scale(0.912)"/><use href="#curve-5" transform="rotate(29.54) scale(0.906)"/><use href="#curve-5" transform="rotate(31.38) scale(0.901)"/><use href="#curve-5" transform="rotate(33.23) scale(0.895)"/><use href="#curve-5" transform="rotate(35.08) scale(0.889)"/><use href="#curve-5" transform="rotate(36.92) scale(0.883)"/><use href="#curve-5" transform="rotate(38.77) scale(0.877)"/><use href="#curve-5" transform="rotate(40.62) scale(0.871)"/><use href="#curve-5" transform="rotate(42.46) scale(0.866)"/><use href="#curve-5" transform="rotate(44.31) scale(0.860)"/><use href="#curve-5" transform="rotate(46.15) scale(0.854)"/><use href="#curve-5" transform="rotate(48.00) scale(0.848)"/><use href="#curve-5" transform="rotate(49.85) scale(0.842)"/><use href="#curve-5" transform="rotate(51.69) scale(0.836)"/><use href="#curve-5" transform="rotate(53.54) scale(0.830)"/><use href="#curve-5" transform="rotate(55.38) scale(0.825)"/><use href="#curve-5" transform="rotate(57.23) scale(0.819)"/><use href="#curve-5" transform="rotate(59.08) scale(0.813)"/><use href="#curve-5" transform="rotate(60.92) scale(0.807)"/><use href="#curve-5" transform="rotate(62.77) scale(0.801)"/><use href="#curve-5" transform="rotate(64.62) scale(0.795)"/><use href="#curve-5" transform="rotate(66.46) scale(0.790)"/><use href="#curve-5" transform="rotate(68.31) scale(0.784)"/><use href="#curve-5" transform="rotate(70.15) scale(0.778)"/><use href="#curve-5" transform="rotate(72.00) scale(0.772)"/><use href="#curve-5" transform="rotate(73.85) scale(0.766)"/><use href="#curve-5" transform="rotate(75.69) scale(0.760)"/><use href="#curve-5" transform="rotate(77.54) scale(0.754)"/><use href="#curve-5" transform="rotate(79.38) scale(0.749)"/><use href="#curve-5" transform="rotate(81.23) scale(0.743)"/><use href="#curve-5" transform="rotate(83.08) scale(0.737)"/><use href="#curve-5" transform="rotate(84.92) scale(0.731)"/><use href="#curve-5" transform="rotate(86.77) scale(0.725)"/><use href="#curve-5" transform="rotate(88.62) scale(0.719)"/><use href="#curve-5" transform="rotate(90.46) scale(0.714)"/><use href="#curve-5" transform="rotate(92.31) scale(0.708)"/><use href="#curve-5" transform="rotate(94.15) scale(0.702)"/><use href="#curve-5" transform="rotate(96.00) scale(0.696)"/><use href="#curve-5" transform="rotate(97.85) scale(0.690)"/><use href="#curve-5" transform="rotate(99.69) scale(0.684)"/><use href="#curve-5" transform="rotate(101.54) scale(0.678)"/><use href="#curve-5" transform="rotate(103.38) scale(0.673)"/><use href="#curve-5" transform="rotate(105.23) scale(0.667)"/><use href="#curve-5" transform="rotate(107.08) scale(0.661)"/><use href="#curve-5" transform="rotate(108.92) scale(0.655)"/><use href="#curve-5" transform="rotate(110.77) scale(0.649)"/><use href="#curve-5" transform="rotate(112.62) scale(0.643)"/><use href="#curve-5" transform="rotate(114.46) scale(0.638)"/><use href="#curve-5" transform="rotate(116.31) scale(0.632)"/><use href="#curve-5" transform="rotate(118.15) scale(0.626)"/></g><circle r="26"/><circle r="29"/><circle r="6" fill="currentColor"/></svg></span></button></div><figcaption class="folio">Fig. 02　 The archive <span><button aria-label="Previous volume">←</button><button aria-label="Next volume">→</button></span></figcaption></figure>
+      <div class="pack-copy">
+        <h3>WITNESS Evidence Pack</h3>
+        <p>A case file for payment providers and dispute teams. Review the agent’s spending limits, receipts and transfer records together. This private integration is in development.</p>
+        <div class="review" aria-live="polite">
+          <article id="record-0" hidden><div class="catalog"><span>01 / 06</span>Authority</div><h4>Who authorized the agent?</h4><p>Trace the signed delegation back to a trusted key. Check when the mandate took effect and whether a recorded revocation preceded the action.</p></article>
+          <article id="record-1" hidden><div class="catalog"><span>02 / 06</span>Allocation</div><h4>Did the mandate cover the payment?</h4><p>Check the recipient and amount against the mandate. ONCE then checks whether the available funds cover all submitted claims without counting a payment twice.</p>
+            <button type="button" data-case="double" aria-haspopup="dialog">Test two claims against one transfer</button></article>
+          <article id="record-2" hidden><div class="catalog"><span>03 / 06</span>Execution</div><h4>What action was recorded?</h4><p>Check the receipt signatures and their order against the signed manifest. A valid signature establishes what the signer recorded. Delivery needs separate evidence.</p>
+            <button type="button" data-case="valid" aria-haspopup="dialog">Check the signed receipts</button></article>
+          <article id="record-3" hidden><div class="catalog"><span>04 / 06</span>Claim</div><h4>How much was claimed?</h4><p>Match the claim to the original offer by reference. Compare the amount, currency and recipient. If a term is missing, the reviewer cannot confirm a match.</p></article>
+          <article id="record-4"><div class="catalog"><span>05 / 06</span>Settlement</div><h4>Does the transfer match?</h4><p>A receipt alone can’t confirm payment. In a separate test on Base Sepolia, WITNESS compares the payer, recipient and amount with a recorded transfer.</p>
+            <button type="button" data-case="matched" aria-haspopup="dialog">Replay the test transfer</button></article>
+          <article id="record-5" hidden><div class="catalog"><span>06 / 06</span>Uncertainty</div><h4>What remains uncertain?</h4><p>A transfer could still occur after the recording ends. The available records cannot rule out a duplicate payment if the agent tries again.</p>
+            <button type="button" data-case="incomplete" aria-haspopup="dialog">Inspect an early cutoff</button></article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <details class="wrap notes specifications" id="coverage">
+    <summary><span>Protocol coverage <svg viewBox="0 0 12 7" width="12" height="7" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span><small>Public examples, drafts and planned integrations</small></summary>
+  <section class="split protocols" id="protocols" aria-labelledby="protocol-title">
+    <div class="story">
+      <h2 id="protocol-title">Integration status</h2>
+      <p>The public example uses test USDC on Base Sepolia. Other integrations are in development or under consideration.</p>
+      <p class="fine">References identify the specifications under review. They imply no partnership or network approval.</p>
+    </div>
+    <dl class="rails">
+      <div><dt><a href="https://docs.x402.org/extensions/offer-receipt" target="_blank" rel="noopener">x402</a><span>Public replay</span></dt><dd>A signed offer states the terms. To verify the amount and recipient, a reviewer needs evidence beyond the receipt. <button class="inline" data-case="incomplete">Replay an unresolved payment</button>.</dd></div>
+      <div><dt><a href="https://eips.ethereum.org/EIPS/eip-8183" target="_blank" rel="noopener">ERC-8183</a><span>Draft</span></dt><dd>Experimental work on a non-custodial adapter for escrow evaluators. The evaluator retains the decision.</dd></div>
+      <div><dt><a href="https://eips.ethereum.org/EIPS/eip-8004" target="_blank" rel="noopener">ERC-8004</a><span>Draft</span></dt><dd>Future work would link a verification result to a request in the Validation Registry.</dd></div>
+      <div><dt><a href="https://github.com/google-agentic-commerce/AP2" target="_blank" rel="noopener">Google AP2</a><span>Planned</span></dt><dd>Connect mandate evidence to order and payment records for review.</dd></div>
+      <div><dt><span class="rail-name"><a href="https://github.com/agentic-commerce-protocol/agentic-commerce-protocol" target="_blank" rel="noopener">ACP</a> and <a href="https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens" target="_blank" rel="noopener">Stripe SPTs</a></span><span>Planned</span></dt><dd>Compare Agentic Commerce Protocol checkout terms and Stripe Shared Payment Token restrictions with processor records. A scoped payment credential alone cannot establish settlement.</dd></div>
+      <div><dt>Card disputes<span>Exploratory</span></dt><dd>Organize available evidence for merchant and payment provider reviews involving Visa or Mastercard. Each network applies its own rules. A case file cannot guarantee a chargeback outcome.</dd></div>
+    </dl>
+  </section>
+  </details>
+  <section class="sheet-row" id="reproduction" aria-labelledby="reproduction-heading">
+    <div><div class="ref">Base Sepolia &nbsp; / &nbsp; 16 Dec 2026</div>
+      <h2 id="reproduction-heading">Independent<br> reproduction</h2>
+    </div>
+    <div class="replay-note">
+      <h3>Receipt 3, block 72176402</h3>
+      <p>An external developer replayed the WITNESS bundle and queried Base Sepolia through a separate connection. The recorded transfer of 0.01 test USDC matched the receipt.</p>
+      <p>The developer checked the recorded attestation but did not reproduce the hardware run. This test is separate from the fictional €49 order. It implies no endorsement by Coinbase or the x402 Foundation.</p>
+      <div class="actions"><a href="https://github.com/x402-foundation/x402/issues/3500#issuecomment-7760901930" target="_blank" rel="noopener">Read the developer’s findings ↗</a><button type="button" data-case="matched" aria-haspopup="dialog" aria-controls="demo">Replay the check</button></div>
+    </div>
+  </section>
+  <details class="notes" id="records">
+    <summary><span>Public records <svg viewBox="0 0 12 7" width="12" height="7" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span><small>Source files, downloads and SHA-256 digests</small></summary>
+    <div class="record-list">
+      <div><strong>WITNESS</strong><span>v0.5.1 · Challenge replay</span><a href="https://github.com/0xelligator/witness/tree/d8603757275bd743b77b96acc6381e71c6490afd">Source</a><a href="records/WITNESS-challenge-7742902699.zip" download="WITNESS-challenge-7742902699.zip">Replay ZIP</a><a href="records/witness.sha256" download="witness.sha256" aria-label="WITNESS replay SHA-256">SHA-256</a></div>
+      <div><strong>ONCE</strong><span>Exhibit 002 · Verifier</span><a href="https://github.com/0xelligator/once/tree/0efa9d7adcca9c6650f5762b1571dc27d6991a51">Source</a><a href="proofs/once.js" download="once.js">Verifier JS</a><a href="records/once.sha256" download="once.sha256" aria-label="ONCE verifier SHA-256">SHA-256</a></div>
+      <div><strong>Report 001</strong><span>Order 1049 · Fictional</span><a href="#sample">Preview</a><a href="records/Elligator-Review-001.pdf" download="Elligator-Review-001.pdf">Report PDF</a><a href="records/review.sha256" download="review.sha256" aria-label="Review PDF SHA-256">SHA-256</a></div>
+    </div>
+    <p class="fine">Each digest covers the adjacent file. Download both to the same folder and run <code>sha256sum -c witness.sha256</code> for the replay, replacing the checksum filename for other files. A matching digest checks file integrity. Confirm the source separately.</p>
+  </details>
+  <section class="wrap split contact" id="pilot" aria-labelledby="pilot-title" tabindex="-1">
+    <div class="story">
+      <div class="ref">Correspondence</div>
+      <h2 id="pilot-title">A written audit</h2>
+      <p>Describe one disputed payment using fictional details. We’ll confirm which records to check and agree on the scope and fee in writing before work begins.</p>
+
+      <details class="privacy-note notes"><summary><span>What we never ask for <svg viewBox="0 0 12 7" width="12" height="7" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span></summary>
+        <ul><li>Private keys or recovery phrases</li><li>Wallet access</li><li>Production credentials</li><li>Unredacted customer records</li></ul>
+      </details>
+    </div>
+    <div class="brief">
+      <svg class="postmark" viewBox="0 0 310 150" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+        <defs>
+          <path id="post-wave" d="M145 0q20 -12 40 0t40 0t40 0t40 0"/>
+          <path id="post-name" d="M23 75a52 52 0 0 1 104 0"/>
+          <path id="post-lab" d="M13 75a62 62 0 0 0 124 0"/>
+        </defs>
+        <g transform="rotate(-6 75 75)">
+          <circle cx="75" cy="75" r="72" stroke-width="2.1"/>
+          <circle cx="75" cy="75" r="68.5"/>
+          <circle cx="75" cy="75" r="46"/>
+          <circle cx="75" cy="75" r="43" stroke-width="1.5"/>
+          <g transform="translate(75 75)" stroke-width=".92">
+            <ellipse rx="39" ry="15" transform="rotate(0)"/><ellipse rx="39" ry="15" transform="rotate(9)"/><ellipse rx="39" ry="15" transform="rotate(18)"/><ellipse rx="39" ry="15" transform="rotate(27)"/><ellipse rx="39" ry="15" transform="rotate(36)"/><ellipse rx="39" ry="15" transform="rotate(45)"/><ellipse rx="39" ry="15" transform="rotate(54)"/><ellipse rx="39" ry="15" transform="rotate(63)"/><ellipse rx="39" ry="15" transform="rotate(72)"/><ellipse rx="39" ry="15" transform="rotate(81)"/><ellipse rx="39" ry="15" transform="rotate(90)"/><ellipse rx="39" ry="15" transform="rotate(99)"/><ellipse rx="39" ry="15" transform="rotate(108)"/><ellipse rx="39" ry="15" transform="rotate(117)"/><ellipse rx="39" ry="15" transform="rotate(126)"/><ellipse rx="39" ry="15" transform="rotate(135)"/><ellipse rx="39" ry="15" transform="rotate(144)"/><ellipse rx="39" ry="15" transform="rotate(153)"/><ellipse rx="39" ry="15" transform="rotate(162)"/><ellipse rx="39" ry="15" transform="rotate(171)"/>
+          </g>
+          <g fill="currentColor" stroke="none">
+            <circle cx="75" cy="75" r="5"/>
+            <circle cx="18" cy="75" r="2.6"/><circle cx="132" cy="75" r="2.6"/>
+            <text text-anchor="middle" letter-spacing="3.1"><textPath href="#post-name" startOffset="50%">ELLIGATOR</textPath></text>
+            <text text-anchor="middle" letter-spacing="1.8"><textPath href="#post-lab" startOffset="50%">CORRESPONDENCE</textPath></text>
+          </g>
+        </g>
+        <g stroke-width="1.7"><use href="#post-wave" y="45"/><use href="#post-wave" y="57"/><use href="#post-wave" y="69"/><use href="#post-wave" y="81"/><use href="#post-wave" y="93"/><use href="#post-wave" y="105"/></g>
+      </svg>
+      <div class="letter-row"><span>To</span><span class="address">mr.elligator@proton.me</span></div>
+      <h3 class="qual-title">Your enquiry</h3>
+      <div class="letter-row question"><label for="topic">What happened?</label>
+        <span class="select"><select id="topic">
+          <option value="settlement">Payment missing</option>
+          <option value="retry">Payment retried</option>
+          <option value="allocation">Overlapping claims</option>
+          <option value="receipt">Receipt disputed</option>
+          <option value="mandate">Authority unclear</option>
+          <option value="other">Other dispute</option>
+          <option value="integration">Evidence Pack integration</option>
+        </select></span>
+      </div>
+      <fieldset id="available"><legend>Which records do you have?</legend>
+        <label><input type="checkbox" value="receipt"> Signed receipt</label><label><input type="checkbox" value="transfer"> Transfer record</label>
+        <label><input type="checkbox" value="mandate"> Mandate</label><label><input type="checkbox" value="claims"> Invoices</label>
+      </fieldset>
+      <div class="letter-row question"><label for="decision">Your decision</label><span class="select"><select id="decision"><option>Mark an order paid</option><option>Retry a payment</option><option>Allocate funds</option><option>Accept a receipt</option><option>Confirm authority</option><option>Scope an integration</option><option>Investigate a dispute</option></select></span></div>
+      <p id="scope" aria-live="polite"></p>
+      <p class="fine">Preview the draft below. Only your email app can send it.</p>
+      <div class="actions">
+        <a class="button solid" id="email" href="mailto:mr.elligator@proton.me?subject=Written%20audit%20request">Request a written audit<svg class="icon" aria-hidden="true"><use href="#envelope"/></svg></a>
+
+        <button type="button" class="sample-report" aria-haspopup="dialog" aria-controls="report">Read the sample report</button>
+      </div>
+
+      <details class="preview-request">
+        <summary>Preview email draft</summary>
+        <p id="draft" aria-live="polite">An agent reports a €49 payment. The merchant has no matching deposit. Which records would confirm whether the payment settled?</p>
+        <button type="button" class="text-link" id="copy"><span>Copy request</span></button>
+        <p class="fine" id="hint" role="status">Edit the draft in your email app before sending.</p>
+      </details>
+    </div>
+    <ol class="steps" aria-label="Audit process">
+      <li>Describe the case</li><li>Agree on scope and fee</li><li>Receive the report</li><li>Verify the findings independently</li>
+    </ol>
+  </section>
+</main>
+<footer class="wrap" id="colophon">
+  <div class="closing-plate">
+    <img class="end-engraving" src="art/colophon.svg" width="940" height="940" loading="lazy" alt="">
+    <div class="colophon-brand">
+    <button class="brand" type="button" aria-label="Elligator, how the mark is drawn" aria-haspopup="dialog" aria-controls="construction"><svg aria-hidden="true"><use href="#seal"/></svg>Elligator</button>
+    <p>No claim without a record.</p>
+    </div>
+  </div>
+  <div class="foot-row">
+    <a href="https://github.com/0xelligator" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 14 14 2M3 2h11v11"/></svg></a>
+    <a href="identity/">Identity</a>
+    <a href="security/">Security</a>
+    <a href="legal/credits.txt" target="_blank" rel="noopener">Licenses</a>
+    <button type="button" id="verify-page" aria-haspopup="dialog" aria-controls="signature">Check the text signature<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M1 9h15m-6-6 6 6-6 6"/></svg></button>
+    <button type="button" aria-controls="edition-data" aria-expanded="false" id="edition-toggle">Edition details<svg viewBox="0 0 12 7" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg></button>
+  <a class="to-top" href="#top">Back to top<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M9 17V1M2 8l7-7 7 7"/></svg></a>
+  </div>
+  <div class="edition-data" id="edition-data" hidden>
+    <p class="checksum"><span>Offline file · SHA-256</span><code id="file-hash">7ff8c1501bd0307f3915944f973274f956b4a7efbc75d401c7b9b64d09c68074</code><button type="button" data-copy-id="file-hash" aria-label="Copy offline file SHA-256"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button></p>
+    <p id="build-line"><span>Git commit</span><code id="revision"></code><button type="button" data-copy-id="revision" aria-label="Copy Git commit"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button></p>
+    <p class="privacy">Receipt demo · No cookies. No trackers.</p>
+    <span class="copy-feedback" role="status"></span>
+  </div>
+</footer>
+<dialog id="construction" aria-labelledby="mark-heading">
+  <div class="modal-head"><svg class="stock" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#fibre-a)"/><rect width="100%" height="100%" fill="url(#fibre-b)" opacity=".34"/></svg>
+    <h2 id="mark-heading">How the mark is drawn</h2>
+    <button class="close" type="button" aria-label="Close construction"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <svg class="stock" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#fibre-a)"/><rect width="100%" height="100%" fill="url(#fibre-b)" opacity=".34"/></svg>
+    <p>The mark is the name. Hash it. Try changing one letter. The first three hex digits of the name’s SHA-256 hash set the angle, the punch position and its radius.</p>
+    <div class="mark-source">
+      <label for="seed">Name</label>
+      <input id="seed" value="elligator" maxlength="64" spellcheck="false" autocapitalize="off" autocomplete="off">
+      <button id="reset-seed" type="button">Reset</button>
+    </div>
+    <div id="composition">
+      <svg viewBox="-1 -1 18 18" aria-hidden="true">
+        <defs>
+          <pattern id="unit" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 1V0H1" stroke="#958d7d" stroke-width=".046" fill="none"/></pattern>
+        </defs>
+        <rect width="16" height="16" fill="url(#unit)" stroke="#958d7d" stroke-width=".04"/>
+        <g id="sheet">
+          <path id="cut-paper" fill="#12110e" fill-rule="evenodd"/>
+          <path id="punch" stroke="#b52216" stroke-width=".075" d="M-2.25 0H2.25M0-2.25V2.25"/>
+        </g>
+      </svg>
+      <div>
+        <div class="mark-grid">16 × 16 grid</div>
+        <dl aria-live="polite">
+          <div><dt>Rotation</dt><dd id="angle"></dd></div>
+          <div><dt>Centre</dt><dd id="centre"></dd></div>
+          <div><dt>Radius</dt><dd id="radius"></dd></div>
+        </dl>
+        <div class="mark-grid">SHA-256</div>
+        <code id="digest"></code>
+      </div>
+    </div>
+    <p id="mark-status" class="fine" role="status"></p>
+    <details id="method">
+      <summary>Reproduce offline</summary>
+      <p>Hash the exact UTF-8 input without a trailing newline. Read the first three hex digits as numbers a, b and c. Start with a square inset 1.5 units from each side.</p>
+      <p>Punch a hole of radius 1.5 + c/16 at (x, x), where x = 4 + b/8. Rotate counterclockwise about (8, 8) using the first value as the angle in degrees.</p>
+      <p>Save the generator and run it with Node.js in an empty folder. For another name, add it in quotes after mark.mjs.</p>
+      <code>node mark.mjs &gt; mark.svg</code>
+      <a href="art/mark.mjs" download="mark.mjs">Download generator</a>
+    </details>
+  </div>
+</dialog>
+<dialog id="report" aria-labelledby="report-title">
+  <div class="modal-head">
+    <h2 id="report-title">Sample report</h2>
+    <button class="close" type="button" aria-label="Close sample report"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="reader-tools">
+    <div class="leaf-controls">
+          <button type="button" class="turn" data-turn="-1" aria-label="Previous report page" disabled>←</button>
+          <output aria-live="polite" id="reader-count">01 / 04</output>
+          <button type="button" class="turn" data-turn="1" aria-label="Next report page">→</button>
+        </div><button type="button" id="read-mode" aria-pressed="false">Text view</button>
+  </div>
+  <div class="reader-body" tabindex="0">
+    <img id="reader-print" width="919" height="1300" alt="Report page 1. Select Text view for the full reading copy.">
+    <div id="reader-text" hidden>
+      <article><div class="ref">Fictional order 1049</div><h3>Payment unconfirmed</h3><p>The signature matches the original €49 request to Example Store. The edited €94 copy fails. No transfer or allocation record establishes that the merchant was paid or that another invoice claimed the funds.</p><p>Request the transfer reference and settlement status before considering a retry. No funds moved in this example.</p></article>
+      <article hidden><div class="ref">Receipt comparison</div><h3>What changed?</h3><p>The two files describe one request. Only the amount changed. The same signature validates the €49 original and fails on the €94 copy. The check cannot identify who edited the copy or why.</p><p>The receipt records “Payment submitted. Settlement unknown.” The fictional key does not identify a real merchant.</p></article>
+      <article hidden><div class="ref">Open questions</div><h3>What to request next</h3><p>Match the provider’s final status, transfer reference, recipient, amount and currency to the order and the merchant’s records.</p><p>Compare request identifiers and transfer references across retries. Gather all claims and allocation rules for the transfer. Keep settlement open until the records agree.</p></article>
+      <article hidden><div class="ref">Independent verification</div><h3>Check the finding offline</h3><p>Check the ZIP against this SHA-256 digest.</p><code>24ca1462fc4b3c3cbe8747a0bf89d8c6e0534ab8e91f1fe4b98edb0efd24fc05</code><p>Extract it and run this command in the folder with OpenSSL 3.</p><code>openssl pkeyutl -verify -pubin -inkey sample.pem -rawin -in receipt.json -sigfile receipt.sig</code><p>The original passes. Repeat with edited.json in place of receipt.json. The copy fails. Neither result proves settlement.</p></article>
+    </div>
+  </div>
+  <div class="report-actions"><a class="button solid" href="records/Elligator-Review-001.pdf" download="Elligator-Review-001.pdf">Download PDF<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a class="kit" href="records/order-1049.zip" download="order-1049.zip">Evidence files (.zip)</a><a class="text-link" id="report-request" href="#pilot">Request a written audit</a></div>
+</dialog>
+<dialog id="demo" aria-labelledby="demo-title">
+  <div class="modal-head"><svg class="stock" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#fibre-a)"/><rect width="100%" height="100%" fill="url(#fibre-b)" opacity=".34"/></svg><h2 id="demo-title">Verification demo</h2><button aria-label="Close demo" class="close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="modal-body">
+    <svg class="stock" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill="url(#fibre-a)"/><rect width="100%" height="100%" fill="url(#fibre-b)" opacity=".34"/></svg>
+    <label class="picker">Choose a case<span class="select"><select id="cases">
+      <optgroup label="WITNESS + ONCE"><option value="double">Two claims, one transfer</option><option value="single">One claim, one transfer</option></optgroup>
+      <optgroup label="WITNESS"><option value="order">Order 1049 · €49 receipt</option><option value="editedOrder">Order 1049 · Edited amount</option><option value="matched">Matching transfer</option><option value="incomplete">Recording ends early</option><option value="valid">Original receipt bundle</option><option value="changed">Altered receipt bundle</option></optgroup>
+      <optgroup label="ONCE"><option value="gap">Three files, shared funds</option><option value="fixed">Second payment for invoice B</option></optgroup>
+    </select></span></label>
+    <div aria-live="polite" aria-atomic="true" id="answer"></div>
+    <div class="actions"><button id="compare" class="button solid"></button><button id="rerun" class="text-link">Run again</button></div>
+    <details id="more"><summary>Inspect evidence</summary><pre id="raw"></pre><div id="files"></div></details>
+    <p class="fine">This example runs locally. The private Evidence Pack is in development.</p>
+    <a class="text-link" id="demo-review" href="#pilot">Request a written audit →</a>
+  </div>
+</dialog>
+<dialog id="signature" aria-labelledby="signature-title">
+  <div class="modal-head">
+    <h2 id="signature-title">Text signature</h2>
+    <button class="close" type="button" aria-label="Close signature"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <div class="proof-line"><span>Ed25519</span><output id="proof-status" aria-live="polite"></output></div>
+    <p id="proof-detail"></p>
+    <label for="proof-copy">Change one letter in a copy of the headline.</label>
+    <textarea id="proof-copy" rows="2" spellcheck="false" maxlength="400"></textarea>
+    <div class="actions">
+      <button class="button solid" id="check-copy" type="button">Verify again</button>
+      <button class="text-link" id="restore-copy" type="button">Restore original</button>
+    </div>
+    <p class="fine">The key comes with this page. Confirm it independently before attributing the text to Elligator.</p>
+    <p class="fine">The signature covers the initial text of the title, navigation, main page, footer and dialogs. It excludes code, link destinations, images and live results. Spacing is normalized.</p>
+    <details id="proof-source">
+      <summary>Inspect the signature and public key</summary>
+      <div class="ref">Public key · hex</div><code id="proof-key"></code>
+      <div class="ref">Signature · hex</div><code id="proof-sig"></code>
+      <p class="fine">Save all three files in one folder. Run the command with OpenSSL 3 to check the original text. Edit the text file and run it again.</p>
+      <div class="proof-files"><a download="page.txt" id="file-text">page.txt</a><a download="page.sig" id="file-sig">page.sig</a><a download="edition.pem" id="file-key">edition.pem</a></div>
+      <code>openssl pkeyutl -verify -pubin -inkey edition.pem -rawin -in page.txt -sigfile page.sig</code>
+    </details>
+  </div>
+</dialog>
+<script type="application/json" id="page-proof">{"algorithm":"Ed25519","publicKey":"c97288ec4b5f566c78caddda7a5a55fae858aa1da3290a9e84cc6e16e6c39407","signature":"8acc37246607bde9cc6209d9f49b3ff6d33deb31148690ed5b52ca2bd2e0612ad6a3ed16f9e791b5a7a752e32c81b590bba84b9994f5a53b78de483298824509"}</script>
+</body></html>
