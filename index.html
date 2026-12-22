@@ -398,7 +398,7 @@
   <section class="split protocols" id="protocols" aria-labelledby="protocol-title">
     <div class="story">
       <h2 id="protocol-title">Integration status</h2>
-      <p>The public example uses test USDC on Base Sepolia. Other integrations are in development or under consideration.</p>
+      <p>The public examples use test USDC on Base Sepolia and Arc testnet. Other integrations are in development or under consideration.</p>
       <p class="fine">References identify the specifications under review. They imply no partnership or network approval.</p>
     </div>
     <dl class="rails">
@@ -411,6 +411,17 @@
     </dl>
   </section>
   </details>
+  <section class="sheet-row" id="arc" aria-labelledby="arc-heading">
+    <div><div class="ref">Arc testnet &nbsp; / &nbsp; 22 Dec 2026</div>
+      <h2 id="arc-heading">Two paid, one refused</h2>
+    </div>
+    <div class="replay-note">
+      <h3>A 0.02 USDC budget</h3>
+      <p>An agent tried to buy three reports at 0.01 test USDC each. Two payments settled through Circle’s Facilitator Service. WITNESS refused the third because the budget was spent.</p>
+      <p>Each transfer matches its signed receipt. We ran this test ourselves with a simulated seller. It implies no endorsement by Circle.</p>
+      <div class="actions"><a href="https://github.com/0xelligator/witness#usdc-on-arc-testnet" target="_blank" rel="noopener">Check the evidence ↗</a><a href="https://explorer.testnet.arc.io/tx/0x6b33020dc97c46844eebd2eb21995f318b72446474730289a03d46b59cbd39a4" target="_blank" rel="noopener">First transfer ↗</a><a href="https://explorer.testnet.arc.io/tx/0x6046df5ea1a346899099e8534dbed7fd4be0bb141ad479e5d2df1b8cf9754fa2" target="_blank" rel="noopener">Second transfer ↗</a></div>
+    </div>
+  </section>
   <section class="sheet-row" id="reproduction" aria-labelledby="reproduction-heading">
     <div><div class="ref">Base Sepolia &nbsp; / &nbsp; 16 Dec 2026</div>
       <h2 id="reproduction-heading">Independent<br> reproduction</h2>
@@ -521,7 +532,7 @@
   <a class="to-top" href="#top">Back to top<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M9 17V1M2 8l7-7 7 7"/></svg></a>
   </div>
   <div class="edition-data" id="edition-data" hidden>
-    <p class="checksum"><span>Offline file · SHA-256</span><code id="file-hash">7ff8c1501bd0307f3915944f973274f956b4a7efbc75d401c7b9b64d09c68074</code><button type="button" data-copy-id="file-hash" aria-label="Copy offline file SHA-256"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button></p>
+    <p class="checksum"><span>Offline file · SHA-256</span><code id="file-hash">cf5033f8f0768fbe55dca46faf1e4a586e6b62c9a65cf9f8196790f7d272fdf7</code><button type="button" data-copy-id="file-hash" aria-label="Copy offline file SHA-256"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button></p>
     <p id="build-line"><span>Git commit</span><code id="revision"></code><button type="button" data-copy-id="revision" aria-label="Copy Git commit"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button></p>
     <p class="privacy">Receipt demo · No cookies. No trackers.</p>
     <span class="copy-feedback" role="status"></span>
@@ -639,5 +650,5 @@
     </details>
   </div>
 </dialog>
-<script type="application/json" id="page-proof">{"algorithm":"Ed25519","publicKey":"c97288ec4b5f566c78caddda7a5a55fae858aa1da3290a9e84cc6e16e6c39407","signature":"8acc37246607bde9cc6209d9f49b3ff6d33deb31148690ed5b52ca2bd2e0612ad6a3ed16f9e791b5a7a752e32c81b590bba84b9994f5a53b78de483298824509"}</script>
+<script type="application/json" id="page-proof">{"algorithm":"Ed25519","publicKey":"b9ee0ce59fe9274de4da835bf9cc39c3913a3a0408633f9f57d3949169eb6892","signature":"79db3eba985879fffaf6abf7e5f13dc20891ce73619c3cc904cc8b849507afca07ddfcf6baca80526f46f29237096276f247db56eea8a0645e6b3ba673cb800a"}</script>
 </body></html>
